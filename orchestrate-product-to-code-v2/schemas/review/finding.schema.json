@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["finding_id", "severity", "status", "message", "stable_ids", "evidence_locators"],
+  "properties": {
+    "finding_id": {"type": "string", "pattern": "^FIND-[A-Z0-9-]+$"},
+    "severity": {"type": "string", "enum": ["P0", "P1", "P2", "P3"]},
+    "status": {"type": "string", "enum": ["OPEN", "PARTIAL", "CLOSED"]},
+    "message": {"type": "string", "minLength": 1},
+    "stable_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "evidence_locators": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "json_pointers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^/",
+        "not": {"pattern": "^/(inputs|stage_artifacts)(/|$)"}
+      },
+      "uniqueItems": true
+    },
+    "target_coordinates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target_id", "field"],
+        "properties": {
+          "target_id": {"type": "string", "minLength": 1},
+          "field": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

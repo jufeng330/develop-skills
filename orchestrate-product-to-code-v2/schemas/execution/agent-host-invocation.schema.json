@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request_id",
+    "role_instance_id",
+    "role",
+    "request_path",
+    "request_sha256",
+    "model_input_projection",
+    "model_interaction_budget",
+    "tool_call_budget",
+    "structured_output",
+    "runtime_response_contract",
+    "host_execution",
+    "execution_attempt",
+    "messages"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "role_instance_id": {"type": "string", "minLength": 1},
+    "role": {
+      "enum": [
+        "SOURCE_ANALYST",
+        "DOMAIN_EXPERT",
+        "DOMAIN_EXPERT_REWORK",
+        "DOMAIN_ARCHITECT_REVIEWER",
+        "DOMAIN_ARCHITECT_REVIEWER_REGRESSION",
+        "KNOWLEDGE_REGISTRAR",
+        "ORACLE_STAGE",
+        "MASTER_PRD_FINALIZER",
+        "STAGE_FINALIZER",
+        "AUTHOR",
+        "REVIEWER",
+        "AUTHOR_REWORK",
+        "REVIEWER_REGRESSION"
+      ]
+    },
+    "request_path": {"type": "string", "minLength": 1},
+    "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "model_input_projection": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "mode",
+        "source_request_sha256",
+        "omitted_top_level_fields",
+        "omitted_fields",
+        "omitted_json_pointers",
+        "derived_contexts",
+        "projected_request_sha256",
+        "projected_request_utf8_bytes",
+        "cacheable_fields",
+        "cacheable_prefix_sha256",
+        "cacheable_prefix_utf8_bytes",
+        "transaction_sha256",
+        "transaction_utf8_bytes"
+      ],
+      "properties": {
+        "schema_version": {"type": "integer", "const": 1},
+        "mode": {
+          "type": "string",
+          "enum": [
+            "CACHE_PREFIX_AND_OMIT_SCHEMA_DUPLICATES_V2",
+            "CACHE_PREFIX_AND_L4_AUDIT_PROJECTION_V3",
+            "CACHE_PREFIX_AND_ROLE_CONTEXT_PROJECTION_V4"
+          ]
+        },
+        "source_request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "omitted_top_level_fields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "response_schema",
+              "host_response_schema",
+              "host_schema_projection",
+              "context_policy",
+              "context_sizes",
+              "context_budget_bytes",
+              "input_fingerprint",
+              "prompt_cache_key",
+              "model_interaction_budget",
+              "tool_call_budget",
+              "max_concurrency",
+              "inputs",
+              "all_expected_units",
+              "role_flow",
+              "max_reworks",
+              "author_gate_rework_limit",
+              "knowledge_review_flow",
+              "knowledge_max_reworks",
+              "quality_debt_mode",
+              "completion_policy",
+              "prompt_receipt",
+              "template",
+              "template_receipt",
+              "quality_contract",
+              "required_sections",
+              "required_subsections",
+              "required_kinds",
+              "kind_policy",
+              "kind_contract",
+              "kind_catalog_sha256",
+              "artifact_pointer_contract",
+              "required_source_attributes"
+            ]
+          },
+          "minItems": 3,
+          "uniqueItems": true
+        },
+        "omitted_fields": {
+          "type": "object",
+          "required": ["response_schema", "host_response_schema", "host_schema_projection"],
+          "properties": {
+            "response_schema": {
+              "type": "object",
+              "required": ["sha256", "utf8_bytes"],
+              "properties": {
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "utf8_bytes": {"type": "integer", "minimum": 2}
+              },
+              "additionalProperties": false
+            },
+            "host_response_schema": {
+              "type": "object",
+              "required": ["sha256", "utf8_bytes"],
+              "properties": {
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "utf8_bytes": {"type": "integer", "minimum": 2}
+              },
+              "additionalProperties": false
+            },
+            "host_schema_projection": {
+              "type": "object",
+              "required": ["sha256", "utf8_bytes"],
+              "properties": {
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "utf8_bytes": {"type": "integer", "minimum": 2}
+              },
+              "additionalProperties": false
+            },
+            "inputs": {
+              "type": "object",
+              "required": ["sha256", "utf8_bytes"],
+              "properties": {
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "utf8_bytes": {"type": "integer", "minimum": 2}
+              },
+              "additionalProperties": false
+            },
+            "all_expected_units": {
+              "type": "object",
+              "required": ["sha256", "utf8_bytes"],
+              "properties": {
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "utf8_bytes": {"type": "integer", "minimum": 2}
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["sha256", "utf8_bytes"],
+            "properties": {
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "utf8_bytes": {"type": "integer", "minimum": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "omitted_json_pointers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["sha256", "utf8_bytes"],
+            "properties": {
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "utf8_bytes": {"type": "integer", "minimum": 2}
+            },
+            "additionalProperties": false
+          }
+        },
+        "derived_contexts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "source_sha256", "source_utf8_bytes", "derived_sha256", "derived_utf8_bytes"
+            ],
+            "properties": {
+              "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "source_utf8_bytes": {"type": "integer", "minimum": 2},
+              "derived_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "derived_utf8_bytes": {"type": "integer", "minimum": 2}
+            },
+            "additionalProperties": false
+          }
+        },
+        "projected_request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "projected_request_utf8_bytes": {"type": "integer", "minimum": 1},
+        "cacheable_fields": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "cacheable_prefix_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "cacheable_prefix_utf8_bytes": {"type": "integer", "minimum": 1},
+        "transaction_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "transaction_utf8_bytes": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "model_interaction_budget": {"type": "integer", "minimum": 1, "maximum": 16},
+    "tool_call_budget": {"type": "integer", "const": 0},
+    "structured_output": {
+      "type": "object",
+      "required": ["name", "strict", "schema"],
+      "properties": {
+        "name": {"type": "string", "const": "ptc_agent_host_envelope"},
+        "strict": {"type": "boolean", "const": true},
+        "schema": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "runtime_response_contract": {
+      "type": "object",
+      "required": [
+        "required_top_level_keys",
+        "allowed_top_level_keys",
+        "identity_constants",
+        "semantic_change",
+        "forbidden_wrapper_keys"
+      ],
+      "properties": {
+        "required_top_level_keys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "allowed_top_level_keys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "identity_constants": {
+          "type": "object",
+          "required": ["request_id", "role_instance_id", "role"],
+          "properties": {
+            "request_id": {"type": "string", "minLength": 1},
+            "role_instance_id": {"type": "string", "minLength": 1},
+            "role": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "semantic_change": {"type": "boolean"},
+        "forbidden_wrapper_keys": {
+          "type": "array",
+          "const": ["status", "artifacts", "issues"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution_attempt": {
+      "type": "object",
+      "required": [
+        "attempt_id",
+        "ledger_path",
+        "request_sha256",
+        "host_contract_sha256",
+        "status",
+        "automatic_retry"
+      ],
+      "properties": {
+        "attempt_id": {"type": "string", "pattern": "^HAT-[0-9A-F]{24}$"},
+        "ledger_path": {"type": "string", "minLength": 1},
+        "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "host_contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "status": {"const": "PROVIDER_STARTED"},
+        "automatic_retry": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "host_execution": {
+      "type": "object",
+      "required": [
+        "attestation_status",
+        "host_backend",
+        "process_instance_id",
+        "host_pid",
+        "capabilities_path",
+        "capabilities_sha256",
+        "adapter_pid",
+        "adapter_parent_pid"
+      ],
+      "properties": {
+        "attestation_status": {"enum": ["VERIFIED", "UNATTESTED_LEGACY"]},
+        "host_backend": {
+          "enum": ["unknown", "codex-exec-ephemeral", "persistent-provider", "inprocess-agent"]
+        },
+        "process_instance_id": {"type": ["string", "null"]},
+        "host_pid": {"type": ["integer", "null"], "minimum": 1},
+        "capabilities_path": {"type": ["string", "null"]},
+        "capabilities_sha256": {
+          "anyOf": [
+            {"type": "null"},
+            {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          ]
+        },
+        "adapter_pid": {"type": "integer", "minimum": 1},
+        "adapter_parent_pid": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["role", "content"],
+        "properties": {
+          "role": {"enum": ["system", "user"]},
+          "content": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

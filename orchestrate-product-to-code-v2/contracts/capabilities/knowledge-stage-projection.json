@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "mode": "INHERITED_DECISION_STAGE_PROJECTION_V1",
+  "stages": {
+    "master-prd": {
+      "SOURCE": ["L4", "OBJ", "ATTR", "CAP", "RULE", "GOAL"],
+      "EXPERT": {
+        "OBJECT_NATURE": ["OBJ", "AGG"],
+        "ATTRIBUTE": ["ATTR", "OBJ"],
+        "VALUE_DOMAIN": ["ENUM", "ATTR", "OBJ"],
+        "RELATIONSHIP": ["REL", "OBJ"],
+        "RULE": ["RULE"],
+        "LIFECYCLE": ["STATE", "RULE", "OBJ"],
+        "STATE_TRANSITION": ["TRANS", "CMD", "EVENT", "PROC", "RULE"],
+        "EXCEPTION_RECOVERY": ["BEXC", "RECOVERY", "RULE", "PROC"],
+        "ALGORITHM": ["ALGO", "RULE"],
+        "RISK_REVERSIBILITY": ["RISK", "RULE"]
+      },
+      "NORMATIVE": ["OBJ", "ATTR", "RULE", "RISK"]
+    },
+    "userstory": {
+      "SOURCE": ["US", "AC"],
+      "EXPERT": {
+        "OBJECT_NATURE": ["US"],
+        "ATTRIBUTE": ["US", "AC"],
+        "VALUE_DOMAIN": ["AC"],
+        "RELATIONSHIP": ["US", "AC"],
+        "RULE": ["US", "AC"],
+        "LIFECYCLE": ["US", "AC", "SITUATION"],
+        "STATE_TRANSITION": ["US", "AC", "SITUATION"],
+        "EXCEPTION_RECOVERY": ["AC", "RISK"],
+        "ALGORITHM": ["AC"],
+        "RISK_REVERSIBILITY": ["AC", "RISK"]
+      },
+      "NORMATIVE": ["AC", "RISK"]
+    },
+    "detailed-requirements": {
+      "SOURCE": ["FR", "FIELD", "RULE"],
+      "EXPERT": {
+        "OBJECT_NATURE": ["FR", "RULE"],
+        "ATTRIBUTE": ["FR", "FIELD"],
+        "VALUE_DOMAIN": ["FIELD", "ENUM", "RULE"],
+        "RELATIONSHIP": ["FR", "FIELD", "REL"],
+        "RULE": ["FR", "RULE"],
+        "LIFECYCLE": ["FR", "STATE", "TRANS"],
+        "STATE_TRANSITION": ["RULE", "STATE", "TRANS"],
+        "EXCEPTION_RECOVERY": ["FR", "RULE", "ERR"],
+        "ALGORITHM": ["FR", "RULE", "ALGO"],
+        "RISK_REVERSIBILITY": ["RULE", "NFR", "RISK"]
+      },
+      "NORMATIVE": ["FR", "RULE", "NFR"]
+    },
+    "webui": {
+      "SOURCE": ["PAGE", "ACT", "TEST"],
+      "EXPERT": {
+        "OBJECT_NATURE": ["PAGE"],
+        "ATTRIBUTE": ["CONTROL"],
+        "VALUE_DOMAIN": ["CONTROL", "TEST"],
+        "RELATIONSHIP": ["PAGE", "ACT"],
+        "RULE": ["ACT", "TEST"],
+        "LIFECYCLE": ["ACT", "STATE"],
+        "STATE_TRANSITION": ["ACT", "STATE", "TRANS", "TEST"],
+        "EXCEPTION_RECOVERY": ["ACT", "ERR", "TEST"],
+        "ALGORITHM": ["TEST"],
+        "RISK_REVERSIBILITY": ["PERM", "ERR", "TEST"]
+      },
+      "NORMATIVE": ["ACT", "PERM", "TEST"]
+    },
+    "technical-design": {
+      "SOURCE": ["ARCH", "AD", "API", "TEST"],
+      "EXPERT": {
+        "OBJECT_NATURE": ["ARCH", "AGG", "SCHEMA"],
+        "ATTRIBUTE": ["API", "SCHEMA", "TABLE"],
+        "VALUE_DOMAIN": ["API", "SCHEMA", "TABLE", "TEST"],
+        "RELATIONSHIP": ["AGG", "SCHEMA", "TABLE"],
+        "RULE": ["AD", "API", "TEST"],
+        "LIFECYCLE": ["EVENT", "SEQ", "TEST"],
+        "STATE_TRANSITION": ["API", "EVENT", "SEQ", "TEST"],
+        "EXCEPTION_RECOVERY": ["API", "ERR", "TEST"],
+        "ALGORITHM": ["AD", "ALGO", "TEST"],
+        "RISK_REVERSIBILITY": ["AD", "SEC", "RISK", "TEST"]
+      },
+      "NORMATIVE": ["AD", "SEC", "TEST"]
+    },
+    "operations-manual": {
+      "SOURCE": ["TASK", "STEP"],
+      "EXPERT": {
+        "OBJECT_NATURE": ["TASK"],
+        "ATTRIBUTE": ["STEP"],
+        "VALUE_DOMAIN": ["STEP"],
+        "RELATIONSHIP": ["TASK", "STEP"],
+        "RULE": ["STEP"],
+        "LIFECYCLE": ["TASK", "STEP"],
+        "STATE_TRANSITION": ["STEP"],
+        "EXCEPTION_RECOVERY": ["STEP", "RISK"],
+        "ALGORITHM": ["STEP"],
+        "RISK_REVERSIBILITY": ["STEP", "RISK"]
+      },
+      "NORMATIVE": ["STEP", "RISK"]
+    }
+  }
+}

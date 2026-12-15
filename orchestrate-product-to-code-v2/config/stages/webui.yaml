@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "stage": "webui",
+  "title": "WebUI Design",
+  "unit_kind": "L4",
+  "default_role_flow": "author-only",
+  "default_knowledge_review_flow": "expert-only",
+  "default_max_reworks": 1,
+  "default_completion_policy": "pass-or-debt",
+  "required_inputs": [
+    "userstory",
+    "detailed_requirements_l4"
+  ],
+  "required_handoff_stages": [
+    "detailed-requirements"
+  ],
+  "pre_roles": [
+    "KNOWLEDGE_REGISTRAR"
+  ],
+  "post_roles": [
+    "STAGE_FINALIZER"
+  ],
+  "finalizer_required_sections": [
+    "文档标识与决策继承",
+    "信息架构与名称词典",
+    "任务流页面计划与页面清单",
+    "任务可达性与参数合同",
+    "全局状态标签映射",
+    "全局权限矩阵",
+    "UI 动作与规则执行矩阵",
+    "UI 到实现的渐进追踪矩阵",
+    "逐页面详细设计索引",
+    "覆盖率与业务效果去重",
+    "设计系统适用 Profile",
+    "色彩、字体、间距与布局系统",
+    "交互视觉、动效与组件规范",
+    "可访问性与响应式基线",
+    "待确认事项与变更记录"
+  ],
+  "assembly_required_sections": [
+    "文档标识与决策继承",
+    "信息架构与名称词典",
+    "任务流页面计划与页面清单",
+    "任务可达性与参数合同",
+    "全局状态标签映射",
+    "全局权限矩阵",
+    "UI 动作与规则执行矩阵",
+    "UI 到实现的渐进追踪矩阵",
+    "逐页面详细设计索引",
+    "覆盖率与业务效果去重",
+    "设计系统适用 Profile",
+    "色彩、字体、间距与布局系统",
+    "交互视觉、动效与组件规范",
+    "可访问性与响应式基线",
+    "待确认事项与变更记录",
+    "逐 L4 WebUI 设计",
+    "确定性语义附录",
+    "页面与动作追溯"
+  ],
+  "knowledge_registry": true,
+  "knowledge_registrar_mode": "deterministic-inherit-with-delta",
+  "deterministic_oracle": true,
+  "role_scoped_parent_registry": true,
+  "artifact_schema": "schemas/semantic/artifact.schema.json",
+  "response_schema": "schemas/execution/agent-response.schema.json",
+  "gate": "runtime/gates/webui.py",
+  "required_sections": [
+    "原型目标与任务",
+    "信息架构与任务流",
+    "低保真原型",
+    "原型状态故事板",
+    "原型冻结与决策",
+    "页面与任务",
+    "控件与字段",
+    "按钮与动作",
+    "状态与权限",
+    "API 映射",
+    "组件与数据契约",
+    "UI 测试"
+  ],
+  "required_kinds": [
+    "PAGE",
+    "ACT",
+    "CONTROL",
+    "BUTTON",
+    "TEST"
+  ],
+  "kind_policy": {
+    "stage_required": [],
+    "unit_required": [
+      "PAGE",
+      "ACT",
+      "CONTROL",
+      "BUTTON",
+      "TEST"
+    ],
+    "inherited_required": [
+      "FR",
+      "ROLE"
+    ],
+    "conditional": [
+      "PERM",
+      "STATE",
+      "TRANS",
+      "ERR",
+      "API"
+    ],
+    "governance": [
+      "FACT",
+      "OPEN",
+      "KREC",
+      "NOBL",
+      "NPROJ"
+    ]
+  },
+  "outputs": [
+    "knowledge_registry",
+    "webui_baseline",
+    "webui_l4_ledger",
+    "webui",
+    "webui_pages",
+    "webui_design_system",
+    "us_page_act_map",
+    "design_tokens",
+    "ui_test_matrix",
+    "delivery_trace"
+  ],
+  "model_output_scope": "CURRENT_L4_WEBUI_PAGE_ONLY",
+  "next_stage": "technical-design",
+  "pre_role_prompts": {
+    "KNOWLEDGE_REGISTRAR": "references/prompts/roles/knowledge-registrar.md"
+  },
+  "prompt_modules": {
+    "pre_role_common": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md"
+    ],
+    "author": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/author.md",
+      "references/prompts/stages/webui/authoring.md"
+    ],
+    "reviewer": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/reviewer.md",
+      "references/prompts/stages/webui/review.md"
+    ],
+    "rework": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/rework.md",
+      "references/prompts/stages/webui/authoring.md",
+      "references/prompts/stages/webui/rework.md"
+    ]
+  },
+  "upstream_semantic_contract_module": "references/prompts/shared/upstream-business-semantic-consumption.md",
+  "template_modules": [
+    "assets/templates/stages/webui/l4.md",
+    "assets/templates/stages/webui/overall.md"
+  ],
+  "l4_template_modules": [
+    "assets/templates/stages/webui/l4.md"
+  ],
+  "finalizer_template_modules": [
+    "assets/templates/stages/webui/overall.md"
+  ],
+  "model_template_roles": [
+    "AUTHOR",
+    "AUTHOR_REWORK"
+  ],
+  "assembly_template": "assets/templates/stages/webui/assembly.md",
+  "assembly_projection": {
+    "semantic_appendix": true,
+    "additional_inherited_kinds": []
+  },
+  "quality_contract_path": "contracts/quality/stages/webui.json",
+  "pre_role_modules": {
+    "STAGE_FINALIZER": [
+      "references/prompts/roles/stage-finalizer.md",
+      "references/prompts/shared/stage-finalization.md"
+    ],
+    "KNOWLEDGE_REGISTRAR": [
+      "references/prompts/roles/knowledge-registrar.md",
+      "references/prompts/quality/knowledge-enrichment-contract.md"
+    ]
+  }
+}

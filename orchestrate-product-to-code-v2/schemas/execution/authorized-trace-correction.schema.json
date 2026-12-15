@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "purpose",
+    "base_trace_path",
+    "base_trace_sha256",
+    "preserve_all_other_artifact_fields",
+    "unit_changes"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "purpose": {"const": "AUTHORIZED_EXACT_TRACE_CORRECTION"},
+    "base_trace_path": {"type": "string", "minLength": 1},
+    "base_trace_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "preserve_all_other_artifact_fields": {"const": true},
+    "authorization": {"type": "string", "minLength": 1},
+    "unit_changes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "unit_id",
+          "base_artifact_path",
+          "base_artifact_file_sha256",
+          "base_artifact_value_sha256",
+          "allowed_changes"
+        ],
+        "properties": {
+          "unit_id": {"type": "string", "minLength": 1},
+          "base_artifact_path": {"type": "string", "minLength": 1},
+          "base_artifact_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "base_artifact_value_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "allowed_changes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["json_pointer", "before", "after"],
+              "properties": {
+                "json_pointer": {
+                  "type": "string",
+                  "pattern": "^/semantic_manifest/elements/[0-9]+/upstream_ids$"
+                },
+                "before": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "uniqueItems": true
+                },
+                "after": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "uniqueItems": true
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "unknown_kind_policy", "kinds"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "unknown_kind_policy": {"const": "BLOCK"},
+    "kinds": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["prefix", "tier", "storage", "authorable", "producer_stages", "allowed_upstream", "requires_upstream"],
+        "properties": {
+          "prefix": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*$"},
+          "tier": {"enum": ["CORE", "P0", "P1", "DERIVED", "QUARANTINE"]},
+          "storage": {"enum": ["ARTIFACT", "SOURCE_LEDGER", "KNOWLEDGE_LEDGER", "GOVERNANCE_LEDGER", "TRACE_DERIVED"]},
+          "authorable": {"type": "boolean"},
+          "producer_stages": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "allowed_upstream": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*$"}, "uniqueItems": true},
+          "inherited_upstream_by_stage": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}}},
+          "requires_upstream": {"type": "boolean"},
+          "required_downstream": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*$"}, "uniqueItems": true},
+          "required_attributes": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

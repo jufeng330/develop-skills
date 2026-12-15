@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "stage": "userstory",
+  "title": "UserStory",
+  "unit_kind": "L4",
+  "default_role_flow": "author-only",
+  "default_knowledge_review_flow": "expert-only",
+  "default_max_reworks": 1,
+  "default_completion_policy": "pass-or-debt",
+  "required_inputs": [
+    "master_prd",
+    "l4_scope",
+    "ddd_arch"
+  ],
+  "required_handoff_stages": [
+    "master-prd"
+  ],
+  "pre_roles": [
+    "KNOWLEDGE_REGISTRAR"
+  ],
+  "post_roles": [
+    "STAGE_FINALIZER"
+  ],
+  "knowledge_registry": true,
+  "knowledge_registrar_mode": "deterministic-inherit-with-delta",
+  "artifact_schema": "schemas/semantic/artifact.schema.json",
+  "response_schema": "schemas/execution/agent-response.schema.json",
+  "gate": "runtime/gates/userstory.py",
+  "required_sections": [
+    "价值与角色",
+    "用户故事",
+    "抽象对象与情境处置",
+    "INVEST 与拆分审查",
+    "验收标准",
+    "BDD",
+    "数据输入输出与关系",
+    "状态、权限与业务规则",
+    "风险与可证伪指标",
+    "Open Decisions 与追溯"
+  ],
+  "finalizer_required_sections": [
+    "产品愿景与目标用户",
+    "用户问题、产品价值与目标",
+    "成功指标、产品原则与路线图",
+    "产品边界与范围",
+    "角色、能力、外部系统、约束与依赖",
+    "产品功能架构",
+    "Epic 与 Feature 清单",
+    "US 与 L4/L5 映射",
+    "规则与验收映射",
+    "输入基线、责任边界与批准处置",
+    "经审批排除与开放项"
+  ],
+  "assembly_required_sections": [
+    "产品愿景与目标用户",
+    "用户问题、产品价值与目标",
+    "成功指标、产品原则与路线图",
+    "产品边界与范围",
+    "角色、能力、外部系统、约束与依赖",
+    "产品功能架构",
+    "Epic 与 Feature 清单",
+    "US 与 L4/L5 映射",
+    "规则与验收映射",
+    "输入基线、责任边界与批准处置",
+    "经审批排除与开放项",
+    "逐 L4 UserStory",
+    "确定性语义附录",
+    "Story 追溯"
+  ],
+  "required_kinds": [
+    "US",
+    "AC"
+  ],
+  "kind_policy": {
+    "stage_required": [
+      "EPIC",
+      "FEAT"
+    ],
+    "unit_required": [
+      "US",
+      "AC"
+    ],
+    "inherited_required": [
+      "GOAL",
+      "OUTCOME",
+      "SIGNAL",
+      "L4",
+      "L5",
+      "ROLE"
+    ],
+    "conditional": [
+      "SITUATION",
+      "RISK"
+    ],
+    "governance": [
+      "FACT",
+      "OPEN",
+      "KREC",
+      "NOBL",
+      "NPROJ"
+    ]
+  },
+  "outputs": [
+    "knowledge_registry",
+    "userstory_baseline",
+    "userstory_l4_ledger",
+    "userstory",
+    "userstory_scope",
+    "userstory_detail",
+    "us_l5_map",
+    "product_planning",
+    "delivery_trace"
+  ],
+  "next_stage": "detailed-requirements",
+  "pre_role_prompts": {
+    "KNOWLEDGE_REGISTRAR": "references/prompts/roles/knowledge-registrar.md"
+  },
+  "prompt_modules": {
+    "pre_role_common": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md"
+    ],
+    "author": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/author.md",
+      "references/prompts/stages/userstory/authoring.md"
+    ],
+    "reviewer": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/reviewer.md",
+      "references/prompts/stages/userstory/review.md"
+    ],
+    "rework": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/rework.md",
+      "references/prompts/stages/userstory/authoring.md",
+      "references/prompts/stages/userstory/rework.md"
+    ]
+  },
+  "upstream_semantic_contract_module": "references/prompts/shared/upstream-business-semantic-consumption.md",
+  "template_modules": [
+    "assets/templates/stages/userstory/l4.md",
+    "assets/templates/stages/userstory/overall.md"
+  ],
+  "l4_template_modules": [
+    "assets/templates/stages/userstory/l4.md"
+  ],
+  "finalizer_template_modules": [
+    "assets/templates/stages/userstory/overall.md"
+  ],
+  "deterministic_oracle": true,
+  "model_template_roles": [
+    "AUTHOR",
+    "AUTHOR_REWORK"
+  ],
+  "role_scoped_parent_registry": true,
+  "context_budget_bytes": {
+    "structured_output_schema": 131072,
+    "semantic_context_with_schema": 4194304
+  },
+  "assembly_template": "assets/templates/stages/userstory/assembly.md",
+  "assembly_projection": {
+    "semantic_appendix": true,
+    "additional_inherited_kinds": []
+  },
+  "quality_contract_path": "contracts/quality/stages/userstory.json",
+  "pre_role_modules": {
+    "STAGE_FINALIZER": [
+      "references/prompts/roles/stage-finalizer.md",
+      "references/prompts/shared/stage-finalization.md"
+    ],
+    "KNOWLEDGE_REGISTRAR": [
+      "references/prompts/roles/knowledge-registrar.md",
+      "references/prompts/quality/knowledge-enrichment-contract.md"
+    ]
+  }
+}

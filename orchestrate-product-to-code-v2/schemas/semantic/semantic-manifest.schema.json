@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["elements", "kind_applicability"],
+  "properties": {
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "name", "upstream_ids", "authority"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+          "kind": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "upstream_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "authority": {"type": "array", "items": {"enum": ["FACT", "EXPERT", "NORMATIVE", "DESIGN_DERIVED"]}, "minItems": 1, "uniqueItems": true},
+          "knowledge_links": {
+            "type": "object",
+            "required": ["source_fact_ids", "expert_candidate_ids", "normative_obligation_ids"],
+            "properties": {
+              "source_fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^FACT-"}, "uniqueItems": true},
+              "expert_candidate_ids": {"type": "array", "items": {"type": "string", "pattern": "^REX-"}, "uniqueItems": true},
+              "normative_obligation_ids": {"type": "array", "items": {"type": "string", "pattern": "^NOBL-"}, "uniqueItems": true}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "kind_applicability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "status", "rationale", "evidence_ids"],
+        "properties": {
+          "kind": {"type": "string", "minLength": 1},
+          "status": {"enum": ["APPLICABLE", "NOT_APPLICABLE"]},
+          "rationale": {"type": "string", "minLength": 1},
+          "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "stage", "status", "formal", "semantic_contract_policy", "semantic_requirement_coverage", "semantic_spine", "artifacts", "trace", "approval", "open_debt", "knowledge"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "stage": {"type": "string"},
+    "status": {"enum": ["PASS", "PASS_WITH_DEBT"]},
+    "formal": {"const": true},
+    "semantic_contract_policy": {"const": "HASH_BOUND_UNIT_MODELS_V1"},
+    "semantic_requirement_coverage": {"type": "array"},
+    "semantic_spine": {"type": ["object", "null"]},
+    "artifacts": {"type": "array"},
+    "trace": {"type": "object"},
+    "approval": {"type": "object"},
+    "open_debt": {"type": "array"},
+    "knowledge": {
+      "type": "object",
+      "required": ["expert_contracts", "registries"],
+      "properties": {
+        "source_object_baseline": {},
+        "standard_applicability": {},
+        "expert_contracts": {"type": "array"},
+        "registries": {"type": "array"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

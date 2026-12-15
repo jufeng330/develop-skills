@@ -1,0 +1,35 @@
+{
+  "contract_id": "QUALITY-OPERATIONS-MANUAL",
+  "stage": "operations-manual",
+  "required_sections": [
+    "任务目标",
+    "任务价值与可观察结果",
+    "适用角色与权限",
+    "操作入口",
+    "操作前准备",
+    "输入能力与适用性",
+    "标准操作步骤",
+    "分支场景",
+    "成功结果确认",
+    "异常与恢复",
+    "风险、审计与不可逆影响",
+    "关联依据"
+  ],
+  "required_kinds": [
+    "TASK",
+    "STEP"
+  ],
+  "gate": "runtime/gates/operations_manual.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 360,
+  "minimum_section_chars": 20,
+  "minimum_subsection_chars": 12,
+  "minimum_finalizer_section_chars": 40,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

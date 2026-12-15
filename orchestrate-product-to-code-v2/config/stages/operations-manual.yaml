@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "stage": "operations-manual",
+  "title": "Product Operations Manual",
+  "unit_kind": "TASK",
+  "default_role_flow": "author-only",
+  "default_knowledge_review_flow": "expert-only",
+  "default_max_reworks": 1,
+  "default_completion_policy": "pass-or-debt",
+  "required_inputs": [
+    "userstory",
+    "detailed_requirements_l4",
+    "webui",
+    "technical_design"
+  ],
+  "required_handoff_stages": [
+    "webui",
+    "technical-design"
+  ],
+  "pre_roles": [
+    "KNOWLEDGE_REGISTRAR"
+  ],
+  "post_roles": [
+    "STAGE_FINALIZER"
+  ],
+  "knowledge_registry": true,
+  "knowledge_registrar_mode": "deterministic-inherit-with-delta",
+  "artifact_schema": "schemas/semantic/artifact.schema.json",
+  "response_schema": "schemas/execution/agent-response.schema.json",
+  "gate": "runtime/gates/operations_manual.py",
+  "required_sections": [
+    "任务目标",
+    "任务价值与可观察结果",
+    "适用角色与权限",
+    "操作入口",
+    "操作前准备",
+    "输入能力与适用性",
+    "标准操作步骤",
+    "分支场景",
+    "成功结果确认",
+    "异常与恢复",
+    "风险、审计与不可逆影响",
+    "关联依据"
+  ],
+  "finalizer_required_sections": [
+    "文档信息与适用范围",
+    "产品概览",
+    "角色、权限与职责边界",
+    "登录、工作台与界面约定",
+    "业务流程总览",
+    "常用任务快速导航",
+    "分模块操作说明",
+    "通用异常处理与恢复",
+    "高风险操作、安全与审计提示",
+    "常见问题",
+    "业务术语",
+    "版本、来源与开放项"
+  ],
+  "assembly_required_sections": [
+    "文档信息与适用范围",
+    "产品概览",
+    "角色、权限与职责边界",
+    "登录、工作台与界面约定",
+    "业务流程总览",
+    "常用任务快速导航",
+    "分模块操作说明",
+    "通用异常处理与恢复",
+    "高风险操作、安全与审计提示",
+    "常见问题",
+    "业务术语",
+    "版本、来源与开放项",
+    "逐任务操作说明",
+    "确定性语义附录",
+    "操作追溯矩阵"
+  ],
+  "required_kinds": [
+    "TASK",
+    "STEP"
+  ],
+  "kind_policy": {
+    "stage_required": [],
+    "unit_required": [
+      "TASK",
+      "STEP"
+    ],
+    "inherited_required": [
+      "ROLE",
+      "PAGE",
+      "ACT",
+      "RULE",
+      "ERR",
+      "SIGNAL"
+    ],
+    "conditional": [
+      "RISK"
+    ],
+    "governance": [
+      "FACT",
+      "OPEN",
+      "KREC",
+      "NOBL",
+      "NPROJ"
+    ]
+  },
+  "outputs": [
+    "knowledge_registry",
+    "operations_manual",
+    "operations_task_ledger",
+    "operations_trace_matrix",
+    "delivery_trace"
+  ],
+  "next_stage": "spring-cloud-code",
+  "pre_role_prompts": {
+    "KNOWLEDGE_REGISTRAR": "references/prompts/roles/knowledge-registrar.md"
+  },
+  "prompt_modules": {
+    "pre_role_common": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md"
+    ],
+    "author": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/author.md",
+      "references/prompts/stages/operations-manual/authoring.md"
+    ],
+    "reviewer": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/reviewer.md",
+      "references/prompts/stages/operations-manual/review.md"
+    ],
+    "rework": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/rework.md",
+      "references/prompts/stages/operations-manual/authoring.md",
+      "references/prompts/stages/operations-manual/rework.md"
+    ]
+  },
+  "upstream_semantic_contract_module": "references/prompts/shared/upstream-business-semantic-consumption.md",
+  "template_modules": [
+    "assets/templates/stages/operations-manual/task.md",
+    "assets/templates/stages/operations-manual/overall.md"
+  ],
+  "l4_template_modules": [
+    "assets/templates/stages/operations-manual/task.md"
+  ],
+  "finalizer_template_modules": [
+    "assets/templates/stages/operations-manual/overall.md"
+  ],
+  "model_template_roles": [
+    "AUTHOR",
+    "AUTHOR_REWORK"
+  ],
+  "role_scoped_parent_registry": true,
+  "deterministic_oracle": true,
+  "assembly_template": "assets/templates/stages/operations-manual/assembly.md",
+  "assembly_projection": {
+    "semantic_appendix": true,
+    "additional_inherited_kinds": []
+  },
+  "quality_contract_path": "contracts/quality/stages/operations-manual.json",
+  "pre_role_modules": {
+    "STAGE_FINALIZER": [
+      "references/prompts/roles/stage-finalizer.md",
+      "references/prompts/shared/stage-finalization.md"
+    ],
+    "KNOWLEDGE_REGISTRAR": [
+      "references/prompts/roles/knowledge-registrar.md",
+      "references/prompts/quality/knowledge-enrichment-contract.md"
+    ]
+  }
+}

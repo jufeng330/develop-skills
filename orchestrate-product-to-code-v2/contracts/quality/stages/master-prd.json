@@ -1,0 +1,36 @@
+{
+  "contract_id": "QUALITY-MASTER-PRD",
+  "stage": "master-prd",
+  "required_sections": [
+    "功能定位与业务边界",
+    "目标与结果",
+    "角色、触发与输入输出",
+    "领域对象与模型",
+    "业务规则",
+    "业务流程",
+    "状态、异常与恢复",
+    "L5 分级与升级依据",
+    "验收信号与来源",
+    "风险与开放项",
+    "语义清单与追溯"
+  ],
+  "required_kinds": [
+    "L4",
+    "OBJ",
+    "RULE",
+    "PROC"
+  ],
+  "gate": "runtime/gates/master_prd.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 360,
+  "minimum_section_chars": 20,
+  "minimum_subsection_chars": 12,
+  "minimum_finalizer_section_chars": 40,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

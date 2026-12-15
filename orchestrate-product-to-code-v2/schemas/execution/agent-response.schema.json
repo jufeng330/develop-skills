@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "request_id", "role_instance_id", "role", "decision", "semantic_change"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "role_instance_id": {"type": "string", "minLength": 1},
+    "role": {"type": "string", "enum": ["SOURCE_ANALYST", "DOMAIN_EXPERT", "DOMAIN_EXPERT_REWORK", "DOMAIN_ARCHITECT_REVIEWER", "DOMAIN_ARCHITECT_REVIEWER_REGRESSION", "KNOWLEDGE_REGISTRAR", "ORACLE_STAGE", "MASTER_PRD_FINALIZER", "STAGE_FINALIZER", "AUTHOR", "REVIEWER", "AUTHOR_REWORK", "REVIEWER_REGRESSION"]},
+    "decision": {"type": "string", "enum": ["ACCEPTED", "PASS", "PASS_WITH_DEBT", "REWORK_REQUIRED", "BLOCKED"]},
+    "semantic_change": {"type": "boolean"},
+    "artifact": {"type": "object"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "severity", "status", "message", "stable_ids", "evidence_locators"],
+        "properties": {
+          "finding_id": {"type": "string", "pattern": "^FIND-[A-Z0-9-]+$"},
+          "severity": {"type": "string", "enum": ["P0", "P1", "P2", "P3"]},
+          "status": {"type": "string", "enum": ["OPEN", "PARTIAL", "CLOSED"]},
+          "message": {"type": "string", "minLength": 1},
+          "stable_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "evidence_locators": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "json_pointers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^/",
+              "not": {"pattern": "^/(inputs|stage_artifacts)(/|$)"}
+            },
+            "uniqueItems": true
+          },
+          "target_coordinates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["target_id", "field"],
+              "properties": {
+                "target_id": {"type": "string", "minLength": 1},
+                "field": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "patches": {"type": "array"},
+    "metrics": {
+      "type": "object",
+      "required": ["provider_request_id", "provider_calls", "tool_calls", "input_tokens", "output_tokens", "duration_ms"],
+      "properties": {
+        "provider_request_id": {"type": "string", "minLength": 1},
+        "provider_calls": {"type": "integer", "minimum": 1, "maximum": 16},
+        "tool_calls": {"type": "integer", "const": 0},
+        "input_tokens": {"type": "integer", "minimum": 0},
+        "output_tokens": {"type": "integer", "minimum": 0},
+        "duration_ms": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

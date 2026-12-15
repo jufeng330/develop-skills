@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "architecture_id": "WENAN_LIFELINE_SPRING_CLOUD_V1",
+  "title": "文安城市生命线 Spring Cloud 微服务架构拓扑与工程基线",
+  "technology_baseline": {
+    "profile": "SPRING_CLOUD_NACOS_MYBATIS_PLUS_FLYWAY",
+    "java_version": "17",
+    "spring_boot_version": "3.2.0",
+    "spring_cloud_version": "2023.0.0",
+    "registry_and_config": "Nacos (Spring Cloud Alibaba)",
+    "orm": "MyBatis-Plus",
+    "migration": "Flyway",
+    "database": "PostgreSQL 17 + PostGIS 3.5",
+    "spatial_crs": "CGCS2000 (EPSG:4490)",
+    "circuit_breaker": "Resilience4j / Sentinel",
+    "observability": [
+      "Spring Boot Actuator",
+      "Micrometer",
+      "Prometheus",
+      "Grafana",
+      "Spring Boot Admin",
+      "Distributed Tracing (traceId/spanId)"
+    ],
+    "frontend_stack": {
+      "framework": "Vue 3",
+      "language": "TypeScript",
+      "build_tool": "Vite",
+      "unit_test": "Vitest",
+      "e2e_test": "Playwright",
+      "approved_component_libraries": [
+        "element-plus",
+        "leaflet"
+      ]
+    }
+  },
+  "common_modules": [
+    "lifeline-common/lifeline-common-core",
+    "lifeline-common/lifeline-common-web",
+    "lifeline-common/lifeline-common-security",
+    "lifeline-common/lifeline-common-feign",
+    "lifeline-common/lifeline-common-gis"
+  ],
+  "internal_feign_clients": [
+    "lifeline-clients/ai-center-api",
+    "lifeline-clients/iot-center-api",
+    "lifeline-clients/video-center-api",
+    "lifeline-clients/data-center-api",
+    "lifeline-clients/spatial-catalog-api"
+  ],
+  "services": [
+    {
+      "service_id": "gateway-service",
+      "application_name": "lifeline-gateway",
+      "port": 8080,
+      "category": "EDGE_GATEWAY",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": true,
+      "responsibilities": [
+        "统一 API 网关入口与 Nacos 动态路由转发",
+        "HS256 Bearer JWT 首次验签、限流、安全头清洗与 traceId 注入"
+      ],
+      "forbidden": [
+        "承载领域业务规则",
+        "直连业务数据库",
+        "替代业务服务做行级/对象级权限裁决"
+      ]
+    },
+    {
+      "service_id": "identity-service",
+      "application_name": "lifeline-identity",
+      "port": 8081,
+      "category": "SECURITY_IDENTITY",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": true,
+      "shared_contract_module": "identity-contract",
+      "responsibilities": [
+        "统一身份认证、SSO 会话管理与令牌解析",
+        "PDP/PEP 角色与租户/企业/管区行级数据权限裁决"
+      ],
+      "forbidden": [
+        "耦合燃气/危化/能源/环保具体业务表",
+        "以仅前端菜单隐藏替代服务端鉴权"
+      ]
+    },
+    {
+      "service_id": "gas-service",
+      "application_name": "lifeline-gas",
+      "port": 8082,
+      "category": "DOMAIN_SERVICE",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": true,
+      "responsibilities": [
+        "燃气安全监测领域主权服务（管网、场站、安检、泄漏预警业务流）"
+      ],
+      "forbidden": [
+        "跨库直连读写他域业务表",
+        "绕过 ai-center-service / iot-center-service / video-center-service 直连算法或硬件"
+      ]
+    },
+    {
+      "service_id": "energy-service",
+      "application_name": "lifeline-energy",
+      "port": 8083,
+      "category": "DOMAIN_SERVICE",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": true,
+      "responsibilities": [
+        "智慧能源监测领域主权服务（热力、电力隧道、油气储能、外力破坏业务流）"
+      ],
+      "forbidden": [
+        "跨库直连读写他域业务表",
+        "绕过统一能力中台直连传感器或视频设备"
+      ]
+    },
+    {
+      "service_id": "rectification-service",
+      "application_name": "lifeline-rectification",
+      "port": 8086,
+      "category": "DOMAIN_SERVICE",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": true,
+      "responsibilities": [
+        "跨域隐患闭环调度中枢（派单、整改、复查、核销、超期督办）"
+      ],
+      "forbidden": [
+        "直接修改各业务域基础台账表"
+      ]
+    },
+    {
+      "service_id": "hazmat-service",
+      "application_name": "hazmat-service",
+      "port": 8087,
+      "category": "DOMAIN_SERVICE",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": true,
+      "responsibilities": [
+        "危化安全监管领域主权服务（园区档案、规划图层、危化企业、双重预防、重大危险源、特殊作业）"
+      ],
+      "forbidden": [
+        "以固定 403 或 synthetic 假元数据冒充业务实现",
+        "跨库直连读写他域业务表"
+      ]
+    },
+    {
+      "service_id": "environment-service",
+      "application_name": "lifeline-environment",
+      "port": 8089,
+      "category": "DOMAIN_SERVICE",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": true,
+      "responsibilities": [
+        "生态环境监测领域主权服务（大气、水、固废、危废、噪声监管与合规闭环）"
+      ],
+      "forbidden": [
+        "仅通网关路由与健康检查即声明环保 L4 交付",
+        "跨库直连读写他域业务表"
+      ]
+    },
+    {
+      "service_id": "spatial-catalog-service",
+      "application_name": "lifeline-spatial-catalog",
+      "port": 18111,
+      "category": "CAPABILITY_HUB",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": true,
+      "responsibilities": [
+        "CGCS2000 (EPSG:4490) 空间目录、PostGIS 空间运算与地图切片发布"
+      ],
+      "forbidden": [
+        "承载各业务域的非空间业务审批状态机",
+        "硬编码非 CGCS2000 权威坐标系"
+      ]
+    },
+    {
+      "service_id": "ai-center-service",
+      "application_name": "lifeline-ai-center",
+      "port": 8090,
+      "category": "CAPABILITY_HUB",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": false,
+      "client_api_module": "lifeline-clients/ai-center-api",
+      "responsibilities": [
+        "统一承载 AI 大模型推理与各类专业业务算法（风险评估、耦合研判、预测、异常检测）",
+        "算法/模型版本管理、参数治理、同步 Feign 推理与异步事件回调、超时降级兜底"
+      ],
+      "forbidden": [
+        "退化为空壳代理或无版本测试向量的伪算法"
+      ]
+    },
+    {
+      "service_id": "iot-center-service",
+      "application_name": "lifeline-iot-center",
+      "port": 8091,
+      "category": "CAPABILITY_HUB",
+      "implementation_mode": "PROXY_ADAPTER",
+      "preserved_original_eight": false,
+      "client_api_module": "lifeline-clients/iot-center-api",
+      "responsibilities": [
+        "传感器与物联设备统一代理接入层（设备目录、实时遥测、历史时序、设备告警、反控代理）",
+        "ACL 防腐转换、统一鉴权与审计、超时熔断、外部未就绪时显式失败关闭"
+      ],
+      "forbidden": [
+        "伪造成功遥测数据或静默吞错",
+        "允许业务服务绕过本代理直连厂商传感器 SDK"
+      ]
+    },
+    {
+      "service_id": "video-center-service",
+      "application_name": "lifeline-video-center",
+      "port": 8092,
+      "category": "CAPABILITY_HUB",
+      "implementation_mode": "PROXY_ADAPTER",
+      "preserved_original_eight": false,
+      "client_api_module": "lifeline-clients/video-center-api",
+      "responsibilities": [
+        "监控设备与视频平台统一代理接入层（点位目录、流地址鉴权签发、录像回放、联动抓拍、PTZ 代理）",
+        "ACL 防腐转换、权限审计与失败关闭"
+      ],
+      "forbidden": [
+        "允许前端或业务服务直连摄像头/NVR/厂商私有视频接口",
+        "静默吞错或返回假视频流地址"
+      ]
+    },
+    {
+      "service_id": "data-center-service",
+      "application_name": "lifeline-data-center",
+      "port": 8093,
+      "category": "CAPABILITY_HUB",
+      "implementation_mode": "PROXY_ADAPTER",
+      "preserved_original_eight": false,
+      "client_api_module": "lifeline-clients/data-center-api",
+      "responsibilities": [
+        "数据仓库/湖仓统一代理查询层（跨域宽表、指标统计、趋势分析、政务上报数据出口）",
+        "行级权限过滤、字段脱敏与失败关闭"
+      ],
+      "forbidden": [
+        "允许业务服务跨库 JOIN 他域数据库表"
+      ]
+    },
+    {
+      "service_id": "operation-service",
+      "application_name": "lifeline-operation",
+      "port": 8088,
+      "category": "OPERATION_HUB",
+      "implementation_mode": "PROXY_ADAPTER",
+      "preserved_original_eight": false,
+      "responsibilities": [
+        "园区综合运营与调度代理门面（值班排班、消息通知、运维工单、门户聚合代理）"
+      ],
+      "forbidden": [
+        "侵入业务域核心台账数据写权"
+      ]
+    },
+    {
+      "service_id": "monitor-admin-service",
+      "application_name": "lifeline-monitor-admin",
+      "port": 8099,
+      "category": "GOVERNANCE_MONITOR",
+      "implementation_mode": "REAL_IMPLEMENTATION",
+      "preserved_original_eight": false,
+      "responsibilities": [
+        "Spring Boot Admin 微服务实例健康、指标与告警监控中心（协同 Nacos + Micrometer + Prometheus）"
+      ],
+      "forbidden": [
+        "承载任何业务接口或业务数据表"
+      ]
+    }
+  ],
+  "mandatory_call_boundaries": [
+    {
+      "rule_id": "CALL-BOUNDARY-AI",
+      "capability": "业务算法与 AI 智能研判",
+      "required_target_service": "ai-center-service",
+      "required_client_module": "lifeline-clients/ai-center-api",
+      "enforcement": "所有业务领域服务的 AI 推理与复杂业务算法必须调用 ai-center-service，严禁散落硬编码同类算法。"
+    },
+    {
+      "rule_id": "CALL-BOUNDARY-IOT",
+      "capability": "传感器与物联遥测数据",
+      "required_target_service": "iot-center-service",
+      "required_client_module": "lifeline-clients/iot-center-api",
+      "enforcement": "所有业务服务获取传感器数据或设备控制必须调用 iot-center-service（本期代理层），严禁直连厂商硬件 SDK。"
+    },
+    {
+      "rule_id": "CALL-BOUNDARY-VIDEO",
+      "capability": "视频监控、回放与联动抓拍",
+      "required_target_service": "video-center-service",
+      "required_client_module": "lifeline-clients/video-center-api",
+      "enforcement": "所有监控视频调用必须经由 video-center-service（本期代理层），严禁业务服务或前端直连摄像头/NVR。"
+    },
+    {
+      "rule_id": "CALL-BOUNDARY-DATA",
+      "capability": "跨域数据仓库与大屏指标查询",
+      "required_target_service": "data-center-service",
+      "required_client_module": "lifeline-clients/data-center-api",
+      "enforcement": "跨域宽表与数仓指标必须调用 data-center-service（本期代理层），严禁跨库 JOIN 他域表。"
+    }
+  ],
+  "l4_plugin_isolation": {
+    "frontend_module_pattern": "src/modules/<l4_slug>/",
+    "frontend_route_autodiscovery": "import.meta.glob('../modules/*/route.ts', { eager: true })",
+    "backend_module_pattern": "modules/<l4_slug>/",
+    "shared_shell_write_policy": "L4 实现子 Agent 禁止修改全局 App.vue / router/index.ts，仅在独占模块目录内增量交付。"
+  }
+}

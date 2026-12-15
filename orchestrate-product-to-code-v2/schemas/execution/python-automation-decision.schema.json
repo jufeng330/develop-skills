@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["decision_id", "scope", "purpose", "inputs", "outputs", "failure_effect", "performance_effect", "generates_business_semantics", "approved_by", "decision"],
+  "properties": {
+    "decision_id": {"type": "string", "pattern": "^PY-AUTO-[A-Z0-9-]+$"},
+    "scope": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "inputs": {"type": "array", "items": {"type": "string"}},
+    "outputs": {"type": "array", "items": {"type": "string"}},
+    "failure_effect": {"type": "string", "minLength": 1},
+    "performance_effect": {"type": "string", "minLength": 1},
+    "generates_business_semantics": {"const": false},
+    "approved_by": {"type": "string", "minLength": 1},
+    "decision": {"const": "APPROVED"}
+  },
+  "additionalProperties": false
+}

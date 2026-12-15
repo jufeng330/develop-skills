@@ -1,0 +1,32 @@
+{
+  "contract_id": "QUALITY-TECHNICAL-DESIGN",
+  "stage": "technical-design",
+  "required_sections": [
+    "架构脊柱",
+    "领域与服务",
+    "API 与事件",
+    "数据与迁移",
+    "错误与安全",
+    "测试与部署"
+  ],
+  "required_kinds": [
+    "ARCH",
+    "AD",
+    "API",
+    "ERR",
+    "TEST"
+  ],
+  "gate": "runtime/gates/technical_design.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 120,
+  "minimum_section_chars": 20,
+  "minimum_subsection_chars": 12,
+  "minimum_finalizer_section_chars": 40,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

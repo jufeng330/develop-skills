@@ -1,0 +1,27 @@
+{
+  "contract_id": "QUALITY-FULLSTACK-INTEGRATION",
+  "stage": "fullstack-integration",
+  "required_sections": [
+    "集成范围",
+    "契约对齐",
+    "端到端场景",
+    "失败与恢复",
+    "测试结果",
+    "证据"
+  ],
+  "required_kinds": [
+    "TEST",
+    "EVIDENCE"
+  ],
+  "gate": "runtime/gates/fullstack_integration.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 120,
+  "minimum_section_chars": 20,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

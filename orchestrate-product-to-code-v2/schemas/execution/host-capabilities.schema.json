@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "host_backend",
+    "process_instance_id",
+    "pid",
+    "request_isolation",
+    "conversation_reuse",
+    "strict_structured_output",
+    "automatic_retry",
+    "tool_calls_allowed",
+    "max_concurrency"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "host_backend": {
+      "enum": ["codex-exec-ephemeral", "persistent-provider", "inprocess-agent"]
+    },
+    "process_instance_id": {"type": "string", "minLength": 1},
+    "pid": {"type": "integer", "minimum": 1},
+    "request_isolation": {"const": true},
+    "conversation_reuse": {"const": false},
+    "strict_structured_output": {"const": true},
+    "automatic_retry": {"const": false},
+    "tool_calls_allowed": {"const": false},
+    "usage_available": {"type": "boolean"},
+    "cached_usage_available": {"type": "boolean"},
+    "max_concurrency": {"type": "integer", "minimum": 1, "maximum": 32}
+  },
+  "additionalProperties": false
+}

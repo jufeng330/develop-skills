@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["operation", "path", "finding_ids"],
+  "properties": {
+    "operation": {"enum": ["add", "replace", "remove"]},
+    "path": {
+      "type": "string",
+      "pattern": "^/",
+      "not": {"pattern": "^/(inputs|stage_artifacts)(/|$)"}
+    },
+    "value": {},
+    "finding_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"operation": {"enum": ["add", "replace"]}}, "required": ["operation"]},
+      "then": {"required": ["value"]}
+    },
+    {
+      "if": {"properties": {"operation": {"const": "remove"}}, "required": ["operation"]},
+      "then": {"not": {"required": ["value"]}}
+    },
+    {
+      "if": {"properties": {"path": {"pattern": "/-$"}}, "required": ["path"]},
+      "then": {"properties": {"operation": {"const": "add"}}}
+    }
+  ],
+  "additionalProperties": false
+}

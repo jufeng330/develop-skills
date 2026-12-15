@@ -1,0 +1,28 @@
+{
+  "contract_id": "QUALITY-SPRING-CLOUD-CODE",
+  "stage": "spring-cloud-code",
+  "required_sections": [
+    "实现范围",
+    "领域与服务",
+    "API 与持久化",
+    "安全与错误",
+    "测试",
+    "构建证据"
+  ],
+  "required_kinds": [
+    "CODE",
+    "TEST",
+    "EVIDENCE"
+  ],
+  "gate": "runtime/gates/spring_cloud_code.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 120,
+  "minimum_section_chars": 20,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

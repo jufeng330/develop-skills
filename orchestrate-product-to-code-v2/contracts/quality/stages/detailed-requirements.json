@@ -1,0 +1,38 @@
+{
+  "contract_id": "QUALITY-DETAILED-REQUIREMENTS",
+  "stage": "detailed-requirements",
+  "required_sections": [
+    "基本信息与范围",
+    "业务背景、目标与成功信号",
+    "上下文、角色与 Story 基线",
+    "前置、触发与业务流程",
+    "功能需求",
+    "业务对象、字段与关系",
+    "规则与权限",
+    "状态、异常与恢复",
+    "UI 与集成需求意图",
+    "非功能需求",
+    "验收标准与测试关注点",
+    "依赖、影响、风险与开放项",
+    "Definition of Ready",
+    "追踪、版本与 Semantic Manifest"
+  ],
+  "required_kinds": [
+    "FR",
+    "FIELD",
+    "RULE"
+  ],
+  "gate": "runtime/gates/detailed_requirements.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 480,
+  "minimum_section_chars": 20,
+  "minimum_subsection_chars": 12,
+  "minimum_finalizer_section_chars": 40,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

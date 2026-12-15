@@ -1,0 +1,33 @@
+{
+  "contract_id": "QUALITY-USERSTORY",
+  "stage": "userstory",
+  "required_sections": [
+    "价值与角色",
+    "用户故事",
+    "抽象对象与情境处置",
+    "INVEST 与拆分审查",
+    "验收标准",
+    "BDD",
+    "数据输入输出与关系",
+    "状态、权限与业务规则",
+    "风险与可证伪指标",
+    "Open Decisions 与追溯"
+  ],
+  "required_kinds": [
+    "US",
+    "AC"
+  ],
+  "gate": "runtime/gates/userstory.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 320,
+  "minimum_section_chars": 20,
+  "minimum_subsection_chars": 12,
+  "minimum_finalizer_section_chars": 40,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

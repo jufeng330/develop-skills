@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "features": {
+    "PTC-F001": [
+      "SKILL.md",
+      "cli/ptc.py"
+    ],
+    "PTC-F002": [
+      "config/stages/master-prd.yaml",
+      "runtime/gates/master_prd.py"
+    ],
+    "PTC-F003": [
+      "config/stages/userstory.yaml",
+      "runtime/gates/userstory.py"
+    ],
+    "PTC-F004": [
+      "config/stages/detailed-requirements.yaml",
+      "runtime/gates/detailed_requirements.py"
+    ],
+    "PTC-F005": [
+      "config/stages/webui.yaml",
+      "runtime/gates/webui.py"
+    ],
+    "PTC-F006": [
+      "config/stages/technical-design.yaml",
+      "runtime/gates/technical_design.py"
+    ],
+    "PTC-F007": [
+      "config/stages/operations-manual.yaml",
+      "runtime/gates/operations_manual.py"
+    ],
+    "PTC-F008": [
+      "config/stages/spring-cloud-code.yaml",
+      "runtime/gates/spring_cloud_code.py"
+    ],
+    "PTC-F009": [
+      "config/stages/web-frontend-code.yaml",
+      "runtime/gates/web_frontend_code.py"
+    ],
+    "PTC-F010": [
+      "config/stages/fullstack-integration.yaml",
+      "runtime/gates/fullstack_integration.py"
+    ],
+    "PTC-F011": [
+      "runtime/knowledge_engine.py",
+      "references/prompts/roles/source-analyst.md",
+      "schemas/semantic/source-inventory.schema.json"
+    ],
+    "PTC-F012": [
+      "config/stages/master-prd.yaml",
+      "references/prompts/roles/source-analyst.md",
+      "runtime/knowledge_engine.py"
+    ],
+    "PTC-F013": [
+      "references/prompts/roles/domain-expert.md",
+      "runtime/knowledge_engine.py",
+      "schemas/semantic/domain-expert-contract.schema.json"
+    ],
+    "PTC-F014": [
+      "references/prompts/roles/domain-architect-reviewer.md",
+      "runtime/role_runner.py"
+    ],
+    "PTC-F015": [
+      "references/prompts/roles/knowledge-registrar.md",
+      "runtime/knowledge_engine.py",
+      "schemas/semantic/knowledge-registry.schema.json"
+    ],
+    "PTC-F016": [
+      "runtime/semantic_unit_engine.py",
+      "config/stages/master-prd.yaml"
+    ],
+    "PTC-F017": [
+      "runtime/role_runner.py"
+    ],
+    "PTC-F018": [
+      "SKILL.md",
+      "runtime/role_runner.py"
+    ],
+    "PTC-F019": [
+      "runtime/role_runner.py",
+      "schemas/execution/agent-request.schema.json"
+    ],
+    "PTC-F020": [
+      "runtime/semantic_unit_engine.py",
+      "cli/ptc.py"
+    ],
+    "PTC-F022": [
+      "runtime/role_runner.py",
+      "schemas/execution/agent-request.schema.json"
+    ],
+    "PTC-F023": [
+      "runtime/gate_engine.py",
+      "contracts/capabilities/feature-coverage.json"
+    ],
+    "PTC-F024": [
+      "runtime/role_runner.py",
+      "runtime/gate_engine.py"
+    ],
+    "PTC-F025": [
+      "runtime/gate_engine.py",
+      "schemas/semantic/artifact.schema.json",
+      "runtime/compilation/content_compiler.py"
+    ],
+    "PTC-F026": [
+      "runtime/gate_engine.py",
+      "runtime/role_runner.py"
+    ],
+    "PTC-F027": [
+      "references/prompts/roles/reviewer.md",
+      "runtime/role_runner.py"
+    ],
+    "PTC-F028": [
+      "references/prompts/roles/rework.md",
+      "runtime/rework_engine.py"
+    ],
+    "PTC-F029": [
+      "runtime/rework_engine.py",
+      "schemas/review/rework-patch.schema.json"
+    ],
+    "PTC-F030": [
+      "runtime/semantic_unit_engine.py",
+      "cli/ptc.py"
+    ],
+    "PTC-F031": [
+      "runtime/trace_engine.py",
+      "runtime/knowledge_engine.py",
+      "schemas/semantic/semantic-manifest.schema.json"
+    ],
+    "PTC-F032": [
+      "runtime/delivery_engine.py",
+      "runtime/semantic_unit_engine.py"
+    ],
+    "PTC-F033": [
+      "runtime/delivery_engine.py",
+      "runtime/compilation/content_compiler.py"
+    ],
+    "PTC-F034": [
+      "runtime/delivery_engine.py",
+      "cli/ptc.py"
+    ],
+    "PTC-F035": [
+      "runtime/delivery_engine.py",
+      "schemas/delivery/handoff.schema.json"
+    ],
+    "PTC-F036": [
+      "runtime/delivery_engine.py",
+      "schemas/delivery/handoff.schema.json"
+    ],
+    "PTC-F037": [
+      "cli/ptc.py",
+      "runtime/semantic_unit_engine.py"
+    ],
+    "PTC-F038": [
+      "config/stages/master-prd.yaml",
+      "cli/ptc.py"
+    ],
+    "PTC-F039": [
+      "runtime/role_runner.py",
+      "scripts/agent_host_adapter.py",
+      "schemas/execution/agent-response.schema.json",
+      "schemas/execution/agent-host-invocation.schema.json"
+    ],
+    "PTC-F040": [
+      "runtime/semantic_unit_engine.py",
+      "runtime/rework_engine.py"
+    ],
+    "PTC-F041": [
+      "cli/ptc.py",
+      "schemas/execution/agent-request.schema.json",
+      "schemas/execution/agent-response.schema.json"
+    ],
+    "PTC-F042": [
+      "SKILL.md",
+      "contracts/capabilities/feature-coverage.json"
+    ],
+    "PTC-F043": [
+      "runtime/gate_engine.py",
+      "runtime/gate_engine.py"
+    ],
+    "PTC-F044": [
+      "SKILL.md",
+      "runtime/role_runner.py",
+      "schemas/execution/python-automation-decision.schema.json"
+    ]
+  },
+  "not_applicable": {
+    "PTC-F021": "v2 按用户批准的 L4 完整对象闭集策略执行 Domain Expert；对象数量不设分片阈值，也不提供对象分片回退。"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "stage",
+    "executor_mode",
+    "project_root",
+    "base_commit",
+    "require_clean_worktree",
+    "network_policy",
+    "allowed_write_roots",
+    "protected_paths",
+    "commands"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "stage": {"enum": ["spring-cloud-code", "web-frontend-code", "fullstack-integration"]},
+    "executor_mode": {"const": "EXTERNAL_TOOL_AGENT_RUNTIME_VERIFIED"},
+    "project_root": {"type": "string", "pattern": "^/", "minLength": 2},
+    "base_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "require_clean_worktree": {"const": true},
+    "network_policy": {"enum": ["OFFLINE_REQUIRED", "PROJECT_DEFAULT"]},
+    "allowed_write_roots": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"}
+    },
+    "protected_paths": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"}
+    },
+    "environment_allowlist": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}
+    },
+    "technology_baseline": {
+      "type": "object",
+      "required": ["profile", "package_root", "framework", "language", "build_tool", "unit_test", "e2e_test", "component_policy"],
+      "properties": {
+        "profile": {"const": "VUE3_TYPESCRIPT_VITE_VITEST_PLAYWRIGHT"},
+        "package_root": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "framework": {"const": "Vue 3"},
+        "language": {"const": "TypeScript"},
+        "build_tool": {"const": "Vite"},
+        "unit_test": {"const": "Vitest"},
+        "e2e_test": {"const": "Playwright"},
+        "component_policy": {"const": "SEMANTIC_NO_UNAPPROVED_LIBRARY"},
+        "approved_component_libraries": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "backend_technology_baseline": {
+      "type": "object",
+      "required": ["profile", "service_root", "java_version", "spring_boot_version", "spring_cloud_version", "registry_and_config", "orm", "migration"],
+      "properties": {
+        "profile": {"const": "SPRING_CLOUD_NACOS_MYBATIS_PLUS_FLYWAY"},
+        "service_root": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?:\\.|.+)$"},
+        "java_version": {"const": "17"},
+        "spring_boot_version": {"type": "string", "pattern": "^3\\."},
+        "spring_cloud_version": {"type": "string", "pattern": "^2023\\."},
+        "registry_and_config": {"const": "Nacos"},
+        "orm": {"const": "MyBatis-Plus"},
+        "migration": {"const": "Flyway"},
+        "service_id": {"type": "string", "minLength": 1},
+        "implementation_mode": {"enum": ["REAL_IMPLEMENTATION", "PROXY_ADAPTER"]}
+      },
+      "additionalProperties": false
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["command_id", "kind", "argv", "cwd", "timeout_seconds"],
+        "properties": {
+          "command_id": {"type": "string", "pattern": "^CMD-[A-Z0-9-]+$"},
+          "kind": {"enum": ["BUILD", "TEST", "STATIC", "SECURITY", "MIGRATION", "INTEGRATION"]},
+          "argv": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "cwd": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?:\\.|.+)$"},
+          "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 7200}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

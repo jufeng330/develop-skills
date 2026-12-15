@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["response"],
+  "properties": {
+    "response": {
+      "type": "object",
+      "required": [],
+      "properties": {},
+      "additionalProperties": false,
+      "description": "Template placeholder replaced by the compiled direct runtime response contract for each Request."
+    }
+  },
+  "additionalProperties": false
+}

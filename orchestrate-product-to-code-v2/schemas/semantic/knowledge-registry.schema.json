@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "status", "stage", "unit_id", "parent_registry_sha256", "source_baseline_sha256", "expert_contract_sha256", "standard_applicability_sha256", "assertions", "knowledge_recommendations", "normative_projections", "open_items", "element_reviews", "errors", "candidate_sha256", "registry_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["PASS", "FAIL"]},
+    "stage": {"type": "string", "minLength": 1},
+    "unit_id": {"type": "string", "minLength": 1},
+    "parent_registry_sha256": {},
+    "source_baseline_sha256": {},
+    "expert_contract_sha256": {},
+    "standard_applicability_sha256": {},
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["assertion_id", "lens", "subject_ids", "source_ids", "target_kinds", "disposition", "rationale"],
+        "properties": {
+          "assertion_id": {"type": "string", "pattern": "^KASSERT-"},
+          "lens": {"enum": ["SOURCE", "EXPERT", "NORMATIVE"]},
+          "subject_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "source_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "target_kinds": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "disposition": {"enum": ["APPLIED", "INHERITED", "NOT_APPLICABLE", "PROJECT_OPEN"]},
+          "rationale": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "knowledge_recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["krec_id", "source_rex_id", "stage", "unit_id", "category", "recommendation", "target_ids", "disposition"],
+        "properties": {
+          "krec_id": {"type": "string", "pattern": "^KREC-"},
+          "source_rex_id": {"type": "string", "pattern": "^REX-"},
+          "stage": {"type": "string", "minLength": 1},
+          "unit_id": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
+          "recommendation": {"type": "string", "minLength": 1},
+          "target_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+          "disposition": {"enum": ["APPLIED", "INHERITED", "NOT_APPLICABLE", "PROJECT_OPEN", "BLOCKED"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "normative_projections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nproj_id", "obligation_id", "stage", "unit_id", "target_id", "target_kind", "disposition"],
+        "properties": {
+          "nproj_id": {"type": "string", "pattern": "^NPROJ-"},
+          "obligation_id": {"type": "string", "pattern": "^NOBL-"},
+          "stage": {"type": "string", "minLength": 1},
+          "unit_id": {"type": "string", "minLength": 1},
+          "target_id": {"type": "string", "minLength": 1},
+          "target_kind": {"type": "string", "minLength": 1},
+          "disposition": {"const": "APPLIED"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["open_id", "source_id", "source_kind", "status", "owner", "closure_condition"],
+        "properties": {
+          "open_id": {"type": "string", "pattern": "^OPEN-"},
+          "source_id": {"type": "string", "minLength": 1},
+          "source_kind": {"enum": ["GAP", "REX", "KASSERT", "NOBL"]},
+          "status": {"const": "OPEN"},
+          "owner": {"type": "string", "minLength": 1},
+          "closure_condition": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "element_reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target_id", "element_kind", "source_lens", "expert_lens", "normative_lens", "semantic_closure"],
+        "properties": {
+          "target_id": {"type": "string", "minLength": 1},
+          "element_kind": {"type": "string", "minLength": 1},
+          "source_lens": {"type": "object", "required": ["disposition", "basis_ids"], "properties": {"disposition": {"enum": ["APPLIED", "NOT_APPLICABLE"]}, "basis_ids": {"type": "array", "items": {"type": "string", "pattern": "^FACT-"}, "uniqueItems": true}}, "additionalProperties": false},
+          "expert_lens": {"type": "object", "required": ["disposition", "recommendation_ids"], "properties": {"disposition": {"enum": ["APPLIED", "NOT_APPLICABLE", "PROJECT_OPEN"]}, "recommendation_ids": {"type": "array", "items": {"type": "string", "pattern": "^KREC-"}, "uniqueItems": true}}, "additionalProperties": false},
+          "normative_lens": {"type": "object", "required": ["disposition", "obligation_ids"], "properties": {"disposition": {"enum": ["APPLIED", "NOT_APPLICABLE"]}, "obligation_ids": {"type": "array", "items": {"type": "string", "pattern": "^NOBL-"}, "uniqueItems": true}}, "additionalProperties": false},
+          "semantic_closure": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["PASS", "OPEN", "BLOCKED"]}}, "additionalProperties": false}
+        },
+        "additionalProperties": false
+      }
+    },
+    "errors": {"type": "array"},
+    "candidate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "registry_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
+}

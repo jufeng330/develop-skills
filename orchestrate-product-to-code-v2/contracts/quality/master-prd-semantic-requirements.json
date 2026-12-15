@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "stage": "master-prd",
+  "consumer_roles": [
+    "DOMAIN_EXPERT",
+    "DOMAIN_EXPERT_REWORK",
+    "AUTHOR",
+    "AUTHOR_REWORK",
+    "REVIEWER",
+    "REVIEWER_REGRESSION"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "SEM-GOAL",
+      "object_type": "BUSINESS_GOAL",
+      "prompt_modules": ["references/prompts/quality/goal-semantic-core.md"],
+      "prompt_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "producer_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["goal_model"],
+      "gate_family": "MASTER_GOAL",
+      "assembly_heading": "业务目标、结果与可观察信号",
+      "handoff_contracts": ["goal_model"]
+    },
+    {
+      "requirement_id": "SEM-CAPABILITY",
+      "object_type": "BUSINESS_CAPABILITY",
+      "prompt_modules": ["references/prompts/quality/capability-semantic-core.md"],
+      "prompt_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "producer_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["business_semantic_model.capability"],
+      "gate_family": "MASTER_CAPABILITY",
+      "assembly_heading": "业务能力与功能边界",
+      "handoff_contracts": ["business_semantic_model"]
+    },
+    {
+      "requirement_id": "SEM-ROLE",
+      "object_type": "BUSINESS_ROLE",
+      "prompt_modules": ["references/prompts/quality/role-semantic-core.md"],
+      "prompt_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "producer_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["business_semantic_model.role"],
+      "gate_family": "MASTER_ROLE",
+      "assembly_heading": "业务参与者、角色与权限范围",
+      "handoff_contracts": ["business_semantic_model"]
+    },
+    {
+      "requirement_id": "SEM-OBJECT",
+      "object_type": "DOMAIN_OBJECT",
+      "prompt_modules": ["references/prompts/quality/business-object-semantic-core.md", "references/prompts/quality/business-object-relationship-semantic-core.md"],
+      "prompt_roles": ["DOMAIN_EXPERT", "DOMAIN_EXPERT_REWORK"],
+      "producer_roles": ["DOMAIN_EXPERT", "DOMAIN_EXPERT_REWORK", "AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["object_model"],
+      "gate_family": "MASTER_OBJECT",
+      "assembly_heading": "领域模型与对象注册表",
+      "handoff_contracts": ["object_model"]
+    },
+    {
+      "requirement_id": "SEM-RULE",
+      "object_type": "BUSINESS_RULE",
+      "prompt_modules": ["references/prompts/quality/business-rule-semantic-core.md"],
+      "prompt_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "producer_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["business_semantic_model.rule"],
+      "gate_family": "MASTER_RULE",
+      "assembly_heading": "业务规则与决策合同",
+      "handoff_contracts": ["business_semantic_model"]
+    },
+    {
+      "requirement_id": "SEM-PROCESS",
+      "object_type": "BUSINESS_PROCESS",
+      "prompt_modules": ["references/prompts/quality/process-semantic-core.md"],
+      "prompt_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "producer_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["business_semantic_model.process"],
+      "gate_family": "MASTER_PROCESS",
+      "assembly_heading": "业务流程、分支与恢复入口",
+      "handoff_contracts": ["business_semantic_model"]
+    },
+    {
+      "requirement_id": "SEM-LIFECYCLE",
+      "object_type": "BUSINESS_LIFECYCLE",
+      "prompt_modules": ["references/prompts/quality/lifecycle-semantic-core.md"],
+      "prompt_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "producer_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["business_semantic_model.lifecycle"],
+      "gate_family": "MASTER_LIFECYCLE",
+      "assembly_heading": "状态与生命周期迁移",
+      "handoff_contracts": ["business_semantic_model"]
+    },
+    {
+      "requirement_id": "SEM-BEHAVIOR",
+      "object_type": "COMMAND_EVENT",
+      "prompt_modules": ["references/prompts/quality/command-event-semantic-core.md"],
+      "prompt_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "producer_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["business_semantic_model.behavior"],
+      "gate_family": "MASTER_COMMAND_EVENT",
+      "assembly_heading": "业务命令与领域事件",
+      "handoff_contracts": ["business_semantic_model"]
+    },
+    {
+      "requirement_id": "SEM-EXCEPTION-RECOVERY",
+      "object_type": "BUSINESS_EXCEPTION_RECOVERY",
+      "prompt_modules": ["references/prompts/quality/exception-recovery-semantic-core.md"],
+      "prompt_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "producer_roles": ["AUTHOR", "AUTHOR_REWORK"],
+      "artifact_contracts": ["business_semantic_model.exception_recovery"],
+      "gate_family": "MASTER_EXCEPTION_RECOVERY",
+      "assembly_heading": "业务异常与恢复合同",
+      "handoff_contracts": ["business_semantic_model"]
+    }
+  ]
+}

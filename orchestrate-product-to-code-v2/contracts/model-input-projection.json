@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "base_top_level_omissions": [
+    "response_schema", "host_response_schema", "host_schema_projection",
+    "prompt_receipt", "template_receipt", "kind_catalog_sha256",
+    "context_policy", "context_sizes", "context_budget_bytes",
+    "input_fingerprint", "prompt_cache_key",
+    "model_interaction_budget", "tool_call_budget", "max_concurrency",
+    "kind_contract", "artifact_pointer_contract"
+  ],
+  "non_source_top_level_omissions": [
+    "inputs", "all_expected_units", "role_flow", "max_reworks",
+    "author_gate_rework_limit", "knowledge_review_flow",
+    "knowledge_max_reworks", "quality_debt_mode", "completion_policy"
+  ],
+  "role_top_level_omissions": {
+    "DOMAIN_EXPERT": [
+      "role_flow", "max_reworks", "quality_debt_mode", "completion_policy",
+      "prompt_receipt", "template", "template_receipt", "quality_contract",
+      "required_sections", "required_subsections", "required_kinds", "kind_policy",
+      "kind_contract", "kind_catalog_sha256", "artifact_pointer_contract",
+      "required_source_attributes"
+    ],
+    "DOMAIN_EXPERT_REWORK": [
+      "role_flow", "max_reworks", "quality_debt_mode", "completion_policy",
+      "prompt_receipt", "template", "template_receipt", "quality_contract",
+      "required_sections", "required_subsections", "required_kinds", "kind_policy",
+      "kind_contract", "kind_catalog_sha256", "artifact_pointer_contract",
+      "required_source_attributes"
+    ]
+  },
+  "downstream_semantic_roles": [
+    "AUTHOR", "REVIEWER", "AUTHOR_REWORK", "REVIEWER_REGRESSION"
+  ],
+  "master_author_evidence_packet_roles": ["AUTHOR"],
+  "master_finalizer_summary_packet_roles": ["MASTER_PRD_FINALIZER"],
+  "stage_finalizer_summary_packet_roles": ["STAGE_FINALIZER"],
+  "downstream_author_semantic_packet_roles": ["AUTHOR"],
+  "reviewer_evidence_index_roles": ["REVIEWER"],
+  "rework_repair_bundle_roles": ["AUTHOR_REWORK"],
+  "regression_diff_bundle_roles": ["REVIEWER_REGRESSION"],
+  "downstream_knowledge_omissions": [
+    "/knowledge_context/facts",
+    "/knowledge_context/objects",
+    "/knowledge_context/standards",
+    "/knowledge_context/expert_contracts"
+  ],
+  "finalizer_roles": ["MASTER_PRD_FINALIZER", "STAGE_FINALIZER"],
+  "finalizer_context_omissions": ["/stage_context/external_elements"],
+  "finalizer_artifact_field_omissions": [
+    "semantic_manifest", "object_model", "goal_model", "business_semantic_model"
+  ]
+}

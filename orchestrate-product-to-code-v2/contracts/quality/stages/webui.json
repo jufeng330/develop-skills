@@ -1,0 +1,40 @@
+{
+  "contract_id": "QUALITY-WEBUI",
+  "stage": "webui",
+  "webui_design_contract_version": 2,
+  "webui_design_flow": "single-author-two-pass",
+  "required_sections": [
+    "原型目标与任务",
+    "信息架构与任务流",
+    "低保真原型",
+    "原型状态故事板",
+    "原型冻结与决策",
+    "页面与任务",
+    "控件与字段",
+    "按钮与动作",
+    "状态与权限",
+    "API 映射",
+    "组件与数据契约",
+    "UI 测试"
+  ],
+  "required_kinds": [
+    "PAGE",
+    "ACT",
+    "CONTROL",
+    "BUTTON",
+    "TEST"
+  ],
+  "gate": "runtime/gates/webui.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 120,
+  "minimum_section_chars": 20,
+  "minimum_subsection_chars": 12,
+  "minimum_finalizer_section_chars": 40,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

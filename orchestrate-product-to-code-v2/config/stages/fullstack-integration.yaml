@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "stage": "fullstack-integration",
+  "title": "Fullstack Integration",
+  "unit_kind": "INTEGRATION_SCOPE",
+  "execution_class": "CODE",
+  "default_role_flow": "author-only",
+  "default_knowledge_review_flow": "expert-only",
+  "default_max_reworks": 1,
+  "default_completion_policy": "strict",
+  "required_inputs": [
+    "backend_code",
+    "frontend_code",
+    "technical_contract",
+    "webui"
+  ],
+  "required_handoff_stages": [
+    "spring-cloud-code",
+    "web-frontend-code"
+  ],
+  "pre_roles": [],
+  "artifact_schema": "schemas/semantic/artifact.schema.json",
+  "response_schema": "schemas/execution/agent-response.schema.json",
+  "gate": "runtime/gates/fullstack_integration.py",
+  "required_sections": [
+    "集成范围",
+    "契约对齐",
+    "端到端场景",
+    "失败与恢复",
+    "测试结果",
+    "证据"
+  ],
+  "required_kinds": [
+    "TEST",
+    "EVIDENCE"
+  ],
+  "kind_policy": {
+    "stage_required": [],
+    "unit_required": [
+      "TEST",
+      "EVIDENCE"
+    ],
+    "inherited_required": [
+      "BUTTON",
+      "ACT",
+      "API",
+      "ERR",
+      "CODE"
+    ],
+    "conditional": [],
+    "governance": []
+  },
+  "outputs": [
+    "integration_report",
+    "contract_diff",
+    "integration_tests",
+    "integration_evidence",
+    "delivery_trace"
+  ],
+  "next_stage": null,
+  "pre_role_prompts": {},
+  "prompt_modules": {
+    "pre_role_common": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md"
+    ],
+    "author": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/author.md",
+      "references/prompts/stages/fullstack-integration/authoring.md"
+    ],
+    "reviewer": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/reviewer.md",
+      "references/prompts/stages/fullstack-integration/review.md"
+    ],
+    "rework": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/rework.md",
+      "references/prompts/stages/fullstack-integration/authoring.md",
+      "references/prompts/stages/fullstack-integration/rework.md"
+    ]
+  },
+  "template_modules": [
+    "assets/templates/stages/fullstack-integration/assembly.md"
+  ],
+  "assembly_template": "assets/templates/stages/fullstack-integration/assembly.md",
+  "quality_contract_path": "contracts/quality/stages/fullstack-integration.json",
+  "pre_role_modules": {}
+}

@@ -1,0 +1,28 @@
+{
+  "contract_id": "QUALITY-WEB-FRONTEND-CODE",
+  "stage": "web-frontend-code",
+  "required_sections": [
+    "实现范围",
+    "页面与组件",
+    "按钮与动作",
+    "API 客户端",
+    "测试",
+    "构建证据"
+  ],
+  "required_kinds": [
+    "CODE",
+    "TEST",
+    "EVIDENCE"
+  ],
+  "gate": "runtime/gates/web_frontend_code.py",
+  "policy": "COMMON_PLUS_STAGE",
+  "minimum_document_chars": 120,
+  "minimum_section_chars": 20,
+  "forbidden_placeholders": [
+    "TODO",
+    "TBD",
+    "待补充",
+    "待完善",
+    "占位"
+  ]
+}

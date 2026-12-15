@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "stage": "spring-cloud-code",
+  "title": "Spring Cloud Code",
+  "unit_kind": "IMPLEMENTATION_TASK",
+  "execution_class": "CODE",
+  "default_role_flow": "author-only",
+  "default_knowledge_review_flow": "expert-only",
+  "default_max_reworks": 1,
+  "default_completion_policy": "strict",
+  "required_inputs": [
+    "technical_contract",
+    "technical_design"
+  ],
+  "required_handoff_stages": [
+    "technical-design"
+  ],
+  "pre_roles": [],
+  "artifact_schema": "schemas/semantic/artifact.schema.json",
+  "response_schema": "schemas/execution/agent-response.schema.json",
+  "gate": "runtime/gates/spring_cloud_code.py",
+  "required_sections": [
+    "实现范围",
+    "领域与服务",
+    "API 与持久化",
+    "安全与错误",
+    "测试",
+    "构建证据"
+  ],
+  "required_kinds": [
+    "CODE",
+    "TEST",
+    "EVIDENCE"
+  ],
+  "kind_policy": {
+    "stage_required": [],
+    "unit_required": [
+      "CODE",
+      "TEST",
+      "EVIDENCE"
+    ],
+    "inherited_required": [
+      "AD",
+      "API",
+      "ERR"
+    ],
+    "conditional": [],
+    "governance": []
+  },
+  "outputs": [
+    "backend_code",
+    "database_migrations",
+    "backend_tests",
+    "backend_evidence",
+    "delivery_trace"
+  ],
+  "next_stage": "web-frontend-code",
+  "pre_role_prompts": {},
+  "prompt_modules": {
+    "pre_role_common": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md"
+    ],
+    "author": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/author.md",
+      "references/prompts/stages/spring-cloud-code/authoring.md"
+    ],
+    "reviewer": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/reviewer.md",
+      "references/prompts/stages/spring-cloud-code/review.md"
+    ],
+    "rework": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/rework.md",
+      "references/prompts/stages/spring-cloud-code/authoring.md",
+      "references/prompts/stages/spring-cloud-code/rework.md"
+    ]
+  },
+  "template_modules": [
+    "assets/templates/stages/spring-cloud-code/assembly.md"
+  ],
+  "assembly_template": "assets/templates/stages/spring-cloud-code/assembly.md",
+  "assembly_projection": {
+    "semantic_appendix": true,
+    "additional_inherited_kinds": []
+  },
+  "quality_contract_path": "contracts/quality/stages/spring-cloud-code.json",
+  "pre_role_modules": {}
+}

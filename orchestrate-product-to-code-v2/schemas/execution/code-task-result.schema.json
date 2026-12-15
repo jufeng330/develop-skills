@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request_id",
+    "unit_id",
+    "stage",
+    "request_sha256",
+    "contract_sha256",
+    "changed_files",
+    "artifact"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "request_id": {"type": "string", "pattern": "^CREQ-[A-Z0-9]+$"},
+    "unit_id": {"type": "string", "minLength": 1},
+    "stage": {"enum": ["spring-cloud-code", "web-frontend-code", "fullstack-integration"]},
+    "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "changed_files": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["path", "operation", "sha256"],
+        "properties": {
+          "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+          "operation": {"enum": ["ADD", "MODIFY", "DELETE"]},
+          "sha256": {
+            "anyOf": [
+              {"type": "null"},
+              {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "artifact": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

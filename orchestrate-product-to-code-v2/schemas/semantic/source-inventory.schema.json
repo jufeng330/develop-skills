@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["facts", "gaps", "object_candidates", "source_relationships", "source_goals", "source_semantics", "semantic_inventory", "standard_applicability"],
+  "properties": {
+    "facts": {"type": "array", "minItems": 1, "items": {
+      "type": "object",
+      "required": ["fact_id", "stable_l4_id", "source_id", "category", "statement", "source_locator"],
+      "properties": {
+        "fact_id": {"type": "string", "pattern": "^FACT-"},
+        "stable_l4_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+        "source_id": {"type": "string", "pattern": "^SRC-"},
+        "category": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1},
+        "source_locator": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }},
+    "gaps": {"type": "array", "items": {
+      "type": "object",
+      "required": ["gap_id", "stable_l4_id", "source_ids", "category", "statement", "status", "open_id", "owner", "closure_condition"],
+      "properties": {
+        "gap_id": {"type": "string", "pattern": "^GAP-"},
+        "stable_l4_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+        "source_ids": {"type": "array", "items": {"type": "string", "pattern": "^SRC-"}, "minItems": 1, "uniqueItems": true},
+        "category": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1},
+        "status": {"const": "OPEN"},
+        "open_id": {"type": "string", "pattern": "^OPEN-"},
+        "owner": {"type": "string", "minLength": 1},
+        "closure_condition": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }},
+    "object_candidates": {"type": "array", "minItems": 1, "items": {
+      "type": "object",
+      "required": ["object_id", "stable_l4_id", "name", "fact_ids", "source_attributes"],
+      "properties": {
+        "object_id": {"type": "string", "pattern": "^OBJ-"},
+        "stable_l4_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+        "name": {"type": "string", "minLength": 1},
+        "fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^FACT-"}, "minItems": 1, "uniqueItems": true},
+        "source_attributes": {"type": "array", "items": {
+          "type": "object",
+          "required": ["attribute_id", "name", "source_name", "semantic_type", "requiredness", "description", "fact_ids", "source_locator"],
+          "properties": {
+            "attribute_id": {"type": "string", "pattern": "^ATTR-"},
+            "name": {"type": "string", "minLength": 1},
+            "source_name": {"type": "string", "minLength": 1},
+            "semantic_type": {"type": "string", "minLength": 1},
+            "requiredness": {"enum": ["SOURCE_UNSPECIFIED", "REQUIRED", "OPTIONAL", "CONDITIONAL"]},
+            "description": {"type": "string", "minLength": 1},
+            "fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^FACT-"}, "minItems": 1, "uniqueItems": true},
+            "source_locator": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        }}
+      },
+      "additionalProperties": false
+    }},
+    "source_relationships": {"type": "array", "items": {
+      "type": "object",
+      "required": ["relationship_id", "stable_l4_id", "name", "source_object_id", "target_object_id", "source_cardinality", "target_cardinality", "ownership", "description", "fact_ids", "source_locator"],
+      "properties": {
+        "relationship_id": {"type": "string", "pattern": "^REL-"},
+        "stable_l4_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+        "name": {"type": "string", "minLength": 1},
+        "source_object_id": {"type": "string", "pattern": "^OBJ-"},
+        "target_object_id": {"type": "string", "pattern": "^OBJ-"},
+        "source_cardinality": {"type": "string", "minLength": 1},
+        "target_cardinality": {"type": "string", "minLength": 1},
+        "ownership": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^FACT-"}, "minItems": 1, "uniqueItems": true},
+        "source_locator": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }},
+    "source_goals": {"type": "array", "items": {
+      "type": "object",
+      "required": ["goal_id", "stable_l4_id", "name", "problem", "beneficiaries", "desired_change", "fact_ids", "source_locator"],
+      "properties": {
+        "goal_id": {"type": "string", "pattern": "^GOAL-"},
+        "stable_l4_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+        "name": {"type": "string", "minLength": 1},
+        "problem": {"type": "string", "minLength": 1},
+        "beneficiaries": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+        "desired_change": {"type": "string", "minLength": 1},
+        "fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^FACT-"}, "minItems": 1, "uniqueItems": true},
+        "source_locator": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }},
+    "source_semantics": {"type": "array", "items": {
+      "type": "object",
+      "required": ["semantic_id", "stable_l4_id", "kind", "name", "statement", "subject_ids", "fact_ids", "source_locator", "extensions"],
+      "properties": {
+        "semantic_id": {"type": "string", "pattern": "^(CAP|ROLE|RULE|PROC|STATE|TRANS|CMD|EVENT|BEXC|RECOVERY)-"},
+        "stable_l4_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"},
+        "kind": {"enum": ["CAP", "ROLE", "RULE", "PROC", "STATE", "TRANS", "CMD", "EVENT", "BEXC", "RECOVERY"]},
+        "name": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1},
+        "subject_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^FACT-"}, "minItems": 1, "uniqueItems": true},
+        "source_locator": {"type": "string", "minLength": 1},
+        "extensions": {"type": "array"}
+      }, "additionalProperties": false
+    }},
+    "semantic_inventory": {
+      "type": "object",
+      "required": ["l4_ids", "source_ids", "fact_ids", "gap_ids", "open_ids", "object_ids", "relationship_ids", "goal_ids", "semantic_ids", "standard_ids"],
+      "properties": {
+        "l4_ids": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"}, "uniqueItems": true},
+        "source_ids": {"type": "array", "items": {"type": "string", "pattern": "^SRC-"}, "uniqueItems": true},
+        "fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^FACT-"}, "uniqueItems": true},
+        "gap_ids": {"type": "array", "items": {"type": "string", "pattern": "^GAP-"}, "uniqueItems": true},
+        "open_ids": {"type": "array", "items": {"type": "string", "pattern": "^OPEN-"}, "uniqueItems": true},
+        "object_ids": {"type": "array", "items": {"type": "string", "pattern": "^OBJ-"}, "uniqueItems": true},
+        "relationship_ids": {"type": "array", "items": {"type": "string", "pattern": "^REL-"}, "uniqueItems": true},
+        "goal_ids": {"type": "array", "items": {"type": "string", "pattern": "^GOAL-"}, "uniqueItems": true},
+        "semantic_ids": {"type": "array", "items": {"type": "string", "pattern": "^(CAP|ROLE|RULE|PROC|STATE|TRANS|CMD|EVENT|BEXC|RECOVERY)-"}, "uniqueItems": true},
+        "standard_ids": {"type": "array", "items": {"type": "string", "pattern": "^NORM-"}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "standard_applicability": {"type": "array", "items": {
+      "type": "object",
+      "required": ["standard_id", "source_id", "code", "name", "issuer", "version", "status", "applicability", "target_l4_ids", "source_locator", "obligations"],
+      "properties": {
+        "standard_id": {"type": "string", "pattern": "^NORM-"},
+        "source_id": {"type": "string", "pattern": "^SRC-"},
+        "code": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "issuer": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "status": {"enum": ["CURRENT", "STATUS_UNVERIFIED", "SUPERSEDED", "WITHDRAWN"]},
+        "applicability": {"enum": ["APPLICABLE", "NOT_APPLICABLE", "OPEN"]},
+        "target_l4_ids": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"}, "uniqueItems": true},
+        "source_locator": {"type": "string", "minLength": 1},
+        "obligations": {"type": "array", "items": {
+          "type": "object",
+          "required": ["obligation_id", "clause_locator", "requirement", "target_l4_ids", "dimensions"],
+          "properties": {
+            "obligation_id": {"type": "string", "pattern": "^NOBL-"},
+            "clause_locator": {"type": "string", "minLength": 1},
+            "requirement": {"type": "string", "minLength": 1},
+            "target_l4_ids": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"}, "uniqueItems": true},
+            "dimensions": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}
+          },
+          "additionalProperties": false
+        }}
+      },
+      "additionalProperties": false
+    }}
+  },
+  "additionalProperties": false
+}

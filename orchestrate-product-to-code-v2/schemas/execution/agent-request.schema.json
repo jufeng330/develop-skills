@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "request_id", "role_instance_id", "stage", "unit_id", "expected_units", "role", "quality_debt_mode", "completion_policy", "prompt", "required_sections", "required_subsections", "response_schema", "host_response_schema", "host_schema_projection", "review_subject", "artifact_pointer_contract", "knowledge_context", "input_fingerprint"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "role_instance_id": {"type": "string", "minLength": 1},
+    "stage": {"type": "string", "minLength": 1},
+    "unit_id": {"type": "string", "minLength": 1},
+    "expected_units": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+    "all_expected_units": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+    "role": {"enum": ["SOURCE_ANALYST", "DOMAIN_EXPERT", "DOMAIN_EXPERT_REWORK", "DOMAIN_ARCHITECT_REVIEWER", "DOMAIN_ARCHITECT_REVIEWER_REGRESSION", "KNOWLEDGE_REGISTRAR", "ORACLE_STAGE", "MASTER_PRD_FINALIZER", "STAGE_FINALIZER", "AUTHOR", "REVIEWER", "AUTHOR_REWORK", "REVIEWER_REGRESSION"]},
+    "role_flow": {"enum": ["author-only", "author-reviewer", "author-reviewer-rework"]},
+    "knowledge_review_flow": {"enum": ["expert-only", "expert-reviewer"]},
+    "max_reworks": {"type": "integer", "minimum": 0},
+    "author_gate_rework_limit": {"type": "integer", "minimum": 0},
+    "knowledge_max_reworks": {"type": "integer", "minimum": 0},
+    "max_concurrency": {"type": "integer", "minimum": 1, "maximum": 32},
+    "quality_debt_mode": {"enum": ["manual", "auto-accept-after-two-reworks"]},
+    "completion_policy": {"enum": ["strict", "pass-or-debt"]},
+    "prompt": {"type": "string", "minLength": 1},
+    "required_sections": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+    "required_subsections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1},
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "response_schema": {"type": "object"},
+    "host_response_schema": {"type": "object"},
+    "review_subject": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["kind", "json_pointer", "subject_sha256", "collection_sha256", "unit_id", "object_ids", "finding_pointer_namespace", "current_artifact_required"],
+          "properties": {
+            "kind": {"const": "DOMAIN_EXPERT_CONTRACT"},
+            "json_pointer": {"const": "/knowledge_context/expert_contracts/0"},
+            "subject_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "collection_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "unit_id": {"type": "string", "minLength": 1},
+            "object_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+            "finding_pointer_namespace": {"const": "REVIEW_SUBJECT_ROOT"},
+            "current_artifact_required": {"const": false}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "host_schema_projection": {
+      "type": "object",
+      "required": ["profile", "lossless", "dropped_constraints", "transport_projection"],
+      "properties": {
+        "profile": {"const": "OPENAI_STRUCTURED_OUTPUTS_SUBSET_V1"},
+        "lossless": {"type": "boolean"},
+        "dropped_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "keyword"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "keyword": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "transport_projection": {
+          "type": "object",
+          "required": ["mode"],
+          "properties": {
+            "mode": {
+              "enum": [
+                "RUNTIME_RESPONSE_V1",
+                "DOMAIN_EXPERT_COMPACT_MARKDOWN_V1",
+                "AUTHOR_CANONICAL_SECTIONS_V1",
+                "STAGE_FINALIZER_CANONICAL_SECTIONS_V1",
+                "MASTER_PRD_FINALIZER_CANONICAL_SECTIONS_V1"
+              ]
+            },
+            "object_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+            "sections": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+            "restored_top_level_fields": {
+              "type": "array", "items": {"type": "string"}, "uniqueItems": true
+            },
+            "restored_artifact_fields": {
+              "type": "array", "items": {"type": "string"}, "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "review_finding_contract": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["mode", "required_finding_ids", "existing_findings_field", "new_findings_field"],
+          "properties": {
+            "mode": {"const": "IDENTITY_KEYED_SLOTS_V1"},
+            "required_finding_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {"type": "string", "pattern": "^FIND-[A-Z0-9-]+$"}
+            },
+            "existing_findings_field": {"const": "finding_reviews"},
+            "new_findings_field": {"const": "new_findings"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "knowledge_context": {"type": "object"},
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source_id", "path", "sha256", "model_visibility"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "source_id": {"type": "string", "pattern": "^SRC-"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "model_visibility": {"enum": ["FULL_CONTENT", "AUDIT_ONLY"]},
+          "content": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "stage_artifacts": {"type": "array"},
+    "current_artifact": {"type": ["object", "null"]},
+    "rework_receipt": {"type": ["object", "null"]},
+    "findings": {"type": "array"},
+    "context_sizes": {"type": "object"},
+    "context_budget_bytes": {"type": "object"},
+    "context_policy": {
+      "type": "object",
+      "required": ["schema_version", "raw_inputs", "semantic_scope", "unit_id", "upstream_context", "stage_artifact_roles", "forbid_unscoped_source_reuse"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "raw_inputs": {"enum": ["FULL_CONTENT", "AUDIT_MANIFEST_ONLY"]},
+        "semantic_scope": {"enum": ["ALL_EXPECTED_UNITS", "SOURCE_PARTITION", "STAGE_INDEX_ONLY", "ACCEPTED_STAGE_ARTIFACTS", "CURRENT_L4_ONLY"]},
+        "unit_id": {"type": "string", "minLength": 1},
+        "upstream_context": {"enum": ["NONE", "FORMAL_L4_ARTIFACTS"]},
+        "stage_artifact_roles": {"type": "array", "items": {"enum": ["ORACLE_STAGE", "KNOWLEDGE_REGISTRAR"]}, "uniqueItems": true},
+        "forbid_unscoped_source_reuse": {"type": "boolean"},
+        "semantic_input_policy": {"const": "FORMAL_HANDOFF_ONLY"},
+        "source_unit_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "parent_registry_projection": {
+          "enum": [
+            "FULL",
+            "NONE",
+            "REGISTRAR_INHERITANCE_DECISIONS_V1",
+            "AUTHOR_OPEN_DEBT_AND_ACTIVE_KNOWLEDGE_V1"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "stage_context": {"type": ["object", "null"]},
+    "upstream_context": {"type": "array"},
+    "reissue_context": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["mode", "receipt_id", "receipt_path", "receipt_sha256", "base_request_id", "base_response_sha256", "base_response_value_sha256", "base_response", "allowed_changes", "preserve_all_other_response_fields", "reason"],
+          "properties": {
+            "mode": {"const": "EXACT_RESPONSE_PATCH_V1"},
+            "receipt_id": {"type": "string", "pattern": "^RCR-[A-F0-9]{24}$"},
+            "receipt_path": {"type": "string", "minLength": 1},
+            "receipt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "base_request_id": {"type": "string", "minLength": 1},
+            "base_response_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "base_response_value_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "base_response": {"type": "object"},
+            "allowed_changes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["json_pointer", "before", "after"],
+                "properties": {
+                  "json_pointer": {"type": "string", "pattern": "^/artifact/"},
+                  "before": {},
+                  "after": {}
+                },
+                "additionalProperties": false
+              }
+            },
+            "preserve_all_other_response_fields": {"const": true},
+            "reason": {"type": "string", "minLength": 1},
+            "recovery_source": {"const": "ACCEPTED_AUTHOR_GATE_HARD_BLOCK"},
+            "accepted_request_path": {"type": "string", "minLength": 1},
+            "accepted_request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "accepted_response_path": {"type": "string", "minLength": 1},
+            "accepted_response_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "canonical_gate_path": {"type": "string", "minLength": 1},
+            "canonical_gate_sha256_before": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "prior_gate_path": {"type": "string", "minLength": 1},
+            "prior_gate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "provider_model_calls": {"const": 0}
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": ["recovery_source"],
+                "properties": {"recovery_source": {"const": "ACCEPTED_AUTHOR_GATE_HARD_BLOCK"}}
+              },
+              "then": {
+                "required": [
+                  "accepted_request_path", "accepted_request_sha256",
+                  "accepted_response_path", "accepted_response_sha256",
+                  "canonical_gate_path", "canonical_gate_sha256_before",
+                  "prior_gate_path", "prior_gate_sha256", "provider_model_calls"
+                ]
+              }
+            }
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "artifact_pointer_contract": {
+      "type": "object",
+      "required": ["namespace", "candidate_request_field", "canonical_examples", "forbidden_request_roots"],
+      "properties": {
+        "namespace": {"enum": ["ARTIFACT_ROOT", "REVIEW_SUBJECT_ROOT"]},
+        "candidate_request_field": {"enum": ["current_artifact", "review_subject.json_pointer"]},
+        "canonical_examples": {"type": "array", "items": {"type": "string", "pattern": "^/"}},
+        "forbidden_request_roots": {"type": "array", "items": {"type": "string", "pattern": "^/"}}
+      },
+      "additionalProperties": false
+    },
+    "input_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"role": {"const": "SOURCE_ANALYST"}}},
+      "then": {
+        "properties": {
+          "inputs": {"items": {"required": ["content"], "properties": {"model_visibility": {"const": "FULL_CONTENT"}}}}
+        }
+      },
+      "else": {
+        "properties": {
+          "inputs": {"items": {"not": {"required": ["content"]}, "properties": {"model_visibility": {"const": "AUDIT_ONLY"}}}}
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

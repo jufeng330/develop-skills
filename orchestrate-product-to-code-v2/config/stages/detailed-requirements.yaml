@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "stage": "detailed-requirements",
+  "title": "Detailed Requirements",
+  "unit_kind": "L4",
+  "default_role_flow": "author-only",
+  "default_knowledge_review_flow": "expert-only",
+  "default_max_reworks": 1,
+  "default_completion_policy": "pass-or-debt",
+  "required_inputs": [
+    "master_prd",
+    "userstory",
+    "global_ddd_catalog"
+  ],
+  "required_handoff_stages": [
+    "userstory"
+  ],
+  "pre_roles": [
+    "KNOWLEDGE_REGISTRAR"
+  ],
+  "post_roles": [
+    "STAGE_FINALIZER"
+  ],
+  "knowledge_registry": true,
+  "knowledge_registrar_mode": "deterministic-inherit-with-delta",
+  "artifact_schema": "schemas/semantic/artifact.schema.json",
+  "response_schema": "schemas/execution/agent-response.schema.json",
+  "gate": "runtime/gates/detailed_requirements.py",
+  "required_sections": [
+    "基本信息与范围",
+    "业务背景、目标与成功信号",
+    "上下文、角色与 Story 基线",
+    "前置、触发与业务流程",
+    "功能需求",
+    "业务对象、字段与关系",
+    "规则与权限",
+    "状态、异常与恢复",
+    "UI 与集成需求意图",
+    "非功能需求",
+    "验收标准与测试关注点",
+    "依赖、影响、风险与开放项",
+    "Definition of Ready",
+    "追踪、版本与 Semantic Manifest"
+  ],
+  "finalizer_required_sections": [
+    "L4 基本信息汇总",
+    "业务背景与范围汇总",
+    "角色与职责汇总",
+    "端到端业务流程汇总",
+    "主流程汇总",
+    "备选流程汇总",
+    "异常恢复流程汇总",
+    "对象关系汇总",
+    "状态机汇总",
+    "权限矩阵",
+    "集成需求汇总",
+    "非功能需求汇总",
+    "风险与开放项汇总",
+    "Definition of Ready 汇总",
+    "版本记录"
+  ],
+  "assembly_required_sections": [
+    "L4 基本信息汇总",
+    "业务背景与范围汇总",
+    "角色与职责汇总",
+    "端到端业务流程汇总",
+    "主流程汇总",
+    "备选流程汇总",
+    "异常恢复流程汇总",
+    "对象关系汇总",
+    "状态机汇总",
+    "权限矩阵",
+    "集成需求汇总",
+    "非功能需求汇总",
+    "风险与开放项汇总",
+    "Definition of Ready 汇总",
+    "版本记录",
+    "逐 L4 详细需求",
+    "确定性语义附录",
+    "需求追溯矩阵"
+  ],
+  "required_kinds": [
+    "FR",
+    "FIELD",
+    "RULE"
+  ],
+  "kind_policy": {
+    "stage_required": [],
+    "unit_required": [
+      "FR",
+      "FIELD",
+      "RULE"
+    ],
+    "inherited_required": [
+      "L4",
+      "US",
+      "AC",
+      "OBJ",
+      "ROLE"
+    ],
+    "conditional": [
+      "UIREQ",
+      "INTREQ",
+      "NFR",
+      "PERM",
+      "ENUM",
+      "REL",
+      "STATE",
+      "TRANS",
+      "ERR",
+      "ALGO",
+      "RISK"
+    ],
+    "governance": [
+      "FACT",
+      "OPEN",
+      "KREC",
+      "NOBL",
+      "NPROJ"
+    ]
+  },
+  "outputs": [
+    "knowledge_registry",
+    "detailed_requirements_baseline",
+    "detailed_requirements_l4_ledger",
+    "detailed_requirements_l4",
+    "detailed_requirements_l4_index",
+    "detailed_requirements_overall",
+    "detailed_requirements_trace_matrix",
+    "delivery_trace"
+  ],
+  "next_stage": "webui",
+  "pre_role_prompts": {
+    "KNOWLEDGE_REGISTRAR": "references/prompts/roles/knowledge-registrar.md"
+  },
+  "prompt_modules": {
+    "pre_role_common": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md"
+    ],
+    "author": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/author.md",
+      "references/prompts/stages/detailed-requirements/authoring.md"
+    ],
+    "reviewer": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/reviewer.md",
+      "references/prompts/stages/detailed-requirements/review.md"
+    ],
+    "rework": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/rework.md",
+      "references/prompts/stages/detailed-requirements/authoring.md",
+      "references/prompts/stages/detailed-requirements/rework.md"
+    ]
+  },
+  "upstream_semantic_contract_module": "references/prompts/shared/upstream-business-semantic-consumption.md",
+  "template_modules": [
+    "assets/templates/stages/detailed-requirements/l4.md",
+    "assets/templates/stages/detailed-requirements/overall.md"
+  ],
+  "l4_template_modules": [
+    "assets/templates/stages/detailed-requirements/l4.md"
+  ],
+  "finalizer_template_modules": [
+    "assets/templates/stages/detailed-requirements/overall.md"
+  ],
+  "deterministic_oracle": true,
+  "model_template_roles": [
+    "AUTHOR",
+    "AUTHOR_REWORK"
+  ],
+  "role_scoped_parent_registry": true,
+  "context_budget_bytes": {
+    "structured_output_schema": 131072,
+    "semantic_context_with_schema": 4194304
+  },
+  "assembly_template": "assets/templates/stages/detailed-requirements/assembly.md",
+  "assembly_projection": {
+    "semantic_appendix": true,
+    "additional_inherited_kinds": [
+      "PROC"
+    ]
+  },
+  "quality_contract_path": "contracts/quality/stages/detailed-requirements.json",
+  "pre_role_modules": {
+    "STAGE_FINALIZER": [
+      "references/prompts/roles/stage-finalizer.md",
+      "references/prompts/shared/stage-finalization.md"
+    ],
+    "KNOWLEDGE_REGISTRAR": [
+      "references/prompts/roles/knowledge-registrar.md",
+      "references/prompts/quality/knowledge-enrichment-contract.md"
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "session_id", "stage", "role_flow", "max_reworks", "completion_policy", "mode", "automation_policy", "status", "execution_status", "quality_status", "units", "events"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "session_id": {"type": "string"},
+    "stage": {"type": "string"},
+    "unit_kind": {"type": "string", "minLength": 1},
+    "execution_class": {"enum": ["SEMANTIC", "CODE"]},
+    "code_execution_contract": {"type": ["object", "null"]},
+    "role_flow": {"enum": ["author-only", "author-reviewer", "author-reviewer-rework"]},
+    "knowledge_review_flow": {"enum": ["expert-only", "expert-reviewer"]},
+    "max_reworks": {"type": "integer", "minimum": 0},
+    "code_max_repairs": {"type": "integer", "minimum": 0},
+    "knowledge_max_reworks": {"type": "integer", "minimum": 0},
+    "max_concurrency": {"type": "integer", "minimum": 1, "maximum": 32},
+    "completion_policy": {"enum": ["strict", "pass-or-debt"]},
+    "required_handoff_stages": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "missing_semantic_handoffs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "semantic_input_policy": {"const": "FORMAL_HANDOFF_ONLY"},
+    "audit_inputs": {"type": "array"},
+    "scope_map": {"type": ["object", "null"]},
+    "source_partitions": {"type": ["object", "null"]},
+    "provider_failures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["request_id", "failure_class", "provider_error_code", "recoverable", "ledger_status"],
+        "properties": {
+          "request_id": {"type": "string", "minLength": 1},
+          "failure_class": {"const": "PROVIDER_REQUEST_FAILED"},
+          "provider_error_code": {"type": "string", "minLength": 1},
+          "recoverable": {"type": "boolean"},
+          "ledger_status": {"enum": ["ACTIVE", "REISSUED"]},
+          "request_path": {"type": "string", "minLength": 1},
+          "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "evidence_path": {"type": "string", "minLength": 1},
+          "evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "provider_failure_projection": {
+      "type": "object",
+      "required": ["source", "active_count", "active_request_ids", "latest_active_request_id"],
+      "properties": {
+        "source": {"const": "provider_failures"},
+        "active_count": {"type": "integer", "minimum": 0},
+        "active_request_ids": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "latest_active_request_id": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "accepted_registrar_corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["transaction_id", "transaction_path", "transaction_sha256", "unit_id", "request_id"],
+        "properties": {
+          "transaction_id": {"type": "string", "pattern": "^RGC-[0-9A-F]{24}$"},
+          "transaction_path": {"type": "string", "minLength": 1},
+          "transaction_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "unit_id": {"type": "string", "minLength": 1},
+          "request_id": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "mode": {"enum": ["guided", "yolo", "headless"]},
+    "automation_policy": {
+      "type": "object",
+      "required": ["continue_independent_units", "auto_converge_non_p0_rework_exhaustion", "provider_retry_budget"],
+      "properties": {
+        "continue_independent_units": {"type": "boolean"},
+        "auto_converge_non_p0_rework_exhaustion": {"type": "boolean"},
+        "provider_retry_budget": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "status": {"enum": ["RUNNING", "UNITS_COMPLETED", "READY_FOR_APPROVAL", "PASS", "PASS_WITH_DEBT", "BLOCKED", "DIAGNOSIS_REQUIRED", "FAILED", "TIMED_OUT"]},
+    "execution_status": {"enum": ["READY", "WAITING", "ACTIVE", "COMPLETED", "STOPPED"]},
+    "quality_status": {"enum": ["NOT_EVALUATED", "PASS", "PASS_WITH_DEBT", "REWORK_REQUIRED", "BLOCKED", "FAILED"]},
+    "state_axes": {
+      "type": "object",
+      "required": ["semantic_status", "execution_status", "quality_status", "delivery_status"],
+      "properties": {
+        "semantic_status": {"enum": ["SOURCE_FACT", "EXPERT_RECOMMENDATION", "DESIGN_PENDING", "DESIGN_ADOPTED", "PROJECT_OPEN"]},
+        "execution_status": {"enum": ["READY", "WAITING", "ACTIVE", "COMPLETED", "STOPPED"]},
+        "quality_status": {"enum": ["NOT_EVALUATED", "PASS", "PASS_WITH_DEBT", "REWORK_REQUIRED", "BLOCKED", "FAILED"]},
+        "delivery_status": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "stage_roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "status", "execution_status", "quality_status"],
+        "properties": {
+          "role": {"type": "string"},
+          "status": {"enum": ["PENDING", "WAITING_FOR_AGENT", "PASS", "PASS_WITH_DEBT", "REWORK_ROUTED", "PROVIDER_REJECTED", "DIAGNOSIS_REQUIRED", "BLOCKED", "FAILED", "TIMED_OUT"]},
+          "execution_status": {"enum": ["READY", "WAITING", "ACTIVE", "COMPLETED", "STOPPED"]},
+          "quality_status": {"enum": ["NOT_EVALUATED", "PASS", "PASS_WITH_DEBT", "REWORK_REQUIRED", "BLOCKED", "FAILED"]},
+          "state_axes": {
+            "type": "object",
+            "required": ["semantic_status", "execution_status", "quality_status", "delivery_status"],
+            "properties": {
+              "semantic_status": {"enum": ["SOURCE_FACT", "EXPERT_RECOMMENDATION", "DESIGN_PENDING", "DESIGN_ADOPTED", "PROJECT_OPEN"]},
+              "execution_status": {"enum": ["READY", "WAITING", "ACTIVE", "COMPLETED", "STOPPED"]},
+              "quality_status": {"enum": ["NOT_EVALUATED", "PASS", "PASS_WITH_DEBT", "REWORK_REQUIRED", "BLOCKED", "FAILED"]},
+              "delivery_status": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "agent_decision": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["unit_id", "status", "execution_status", "quality_status"],
+        "properties": {
+          "unit_id": {"type": "string"},
+          "status": {"enum": ["PENDING", "WAITING_FOR_AGENT", "REVIEW_PENDING", "REWORK_PENDING", "REGRESSION_PENDING", "PASS", "PASS_WITH_DEBT", "PROVIDER_REJECTED", "DIAGNOSIS_REQUIRED", "BLOCKED", "FAILED", "TIMED_OUT"]},
+          "execution_status": {"enum": ["READY", "WAITING", "ACTIVE", "COMPLETED", "STOPPED"]},
+          "quality_status": {"enum": ["NOT_EVALUATED", "PASS", "PASS_WITH_DEBT", "REWORK_REQUIRED", "BLOCKED", "FAILED"]},
+          "state_axes": {
+            "type": "object",
+            "required": ["semantic_status", "execution_status", "quality_status", "delivery_status"],
+            "properties": {
+              "semantic_status": {"enum": ["SOURCE_FACT", "EXPERT_RECOMMENDATION", "DESIGN_PENDING", "DESIGN_ADOPTED", "PROJECT_OPEN"]},
+              "execution_status": {"enum": ["READY", "WAITING", "ACTIVE", "COMPLETED", "STOPPED"]},
+              "quality_status": {"enum": ["NOT_EVALUATED", "PASS", "PASS_WITH_DEBT", "REWORK_REQUIRED", "BLOCKED", "FAILED"]},
+              "delivery_status": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "agent_decision": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "events": {"type": "array"}
+  },
+  "additionalProperties": true
+}

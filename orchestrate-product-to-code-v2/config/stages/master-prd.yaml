@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "stage": "master-prd",
+  "title": "Master PRD",
+  "unit_kind": "L4",
+  "default_role_flow": "author-only",
+  "default_knowledge_review_flow": "expert-only",
+  "default_max_reworks": 1,
+  "default_completion_policy": "pass-or-debt",
+  "required_inputs": [
+    "source"
+  ],
+  "required_handoff_stages": [],
+  "pre_roles": [
+    "SOURCE_ANALYST",
+    "DOMAIN_EXPERT",
+    "DOMAIN_ARCHITECT_REVIEWER",
+    "KNOWLEDGE_REGISTRAR"
+  ],
+  "post_roles": [
+    "MASTER_PRD_FINALIZER"
+  ],
+  "knowledge_registry": true,
+  "knowledge_registrar_mode": "deterministic-master-with-delta",
+  "artifact_schema": "schemas/semantic/artifact.schema.json",
+  "response_schema": "schemas/execution/agent-response.schema.json",
+  "gate": "runtime/gates/master_prd.py",
+  "required_sections": [
+    "功能定位与业务边界",
+    "目标与结果",
+    "角色、触发与输入输出",
+    "领域对象与模型",
+    "业务规则",
+    "业务流程",
+    "状态、异常与恢复",
+    "L5 分级与升级依据",
+    "验收信号与来源",
+    "风险与开放项",
+    "语义清单与追溯"
+  ],
+  "finalizer_required_sections": [
+    "文档控制与阅读说明",
+    "项目背景、范围与建设依据",
+    "业务目标与成功信号",
+    "干系人、用户角色与业务场景",
+    "当前业务流程 As-Is",
+    "当前业务痛点",
+    "目标业务流程 To-Be",
+    "业务能力与功能架构",
+    "合规、硬件与数据边界",
+    "风险、外部依赖与开放项",
+    "验收、追溯与交付清单",
+    "业务术语"
+  ],
+  "assembly_required_sections": [
+    "文档控制与阅读说明",
+    "项目背景、范围与建设依据",
+    "业务目标与成功信号",
+    "干系人、用户角色与业务场景",
+    "当前业务流程 As-Is",
+    "当前业务痛点",
+    "目标业务流程 To-Be",
+    "业务能力与功能架构",
+    "逐 L4 业务分析",
+    "领域模型与对象注册表",
+    "业务规则注册表",
+    "L5 分级与执行账本",
+    "风险与债务注册表",
+    "来源索引",
+    "合规、硬件与数据边界",
+    "风险、外部依赖与开放项",
+    "验收、追溯与交付清单",
+    "业务术语",
+    "确定性语义附录",
+    "交付追溯"
+  ],
+  "forbidden_master_headings": [
+    "产品操作说明",
+    "页面功能与交互",
+    "操作按钮明细"
+  ],
+  "required_kinds": [
+    "L4",
+    "OBJ",
+    "RULE",
+    "PROC"
+  ],
+  "kind_policy": {
+    "stage_required": [
+      "GOAL",
+      "OUTCOME",
+      "SIGNAL",
+      "TERM",
+      "L1",
+      "L2",
+      "L3",
+      "L5",
+      "ROLE"
+    ],
+    "unit_required": [
+      "L4",
+      "OBJ",
+      "RULE",
+      "PROC"
+    ],
+    "inherited_required": [],
+    "conditional": [
+      "ATTR",
+      "STATE",
+      "TRANS",
+      "ENUM",
+      "REL",
+      "AGG",
+      "CMD",
+      "EVENT",
+      "BEXC",
+      "RECOVERY",
+      "ALGO",
+      "RISK",
+      "CAP"
+    ],
+    "governance": [
+      "SRC",
+      "FACT",
+      "GAP",
+      "OPEN",
+      "KREC",
+      "NOBL",
+      "NPROJ"
+    ]
+  },
+  "outputs": [
+    "source_baseline",
+    "semantic_inventory",
+    "standard_applicability",
+    "domain_expert_contract",
+    "knowledge_registry",
+    "master_prd",
+    "l4_scope",
+    "business_detail",
+    "ddd_arch",
+    "delivery_trace"
+  ],
+  "next_stage": "userstory",
+  "pre_role_prompts": {
+    "SOURCE_ANALYST": "references/prompts/roles/source-analyst.md",
+    "DOMAIN_EXPERT": "references/prompts/roles/domain-expert.md",
+    "DOMAIN_EXPERT_REWORK": "references/prompts/roles/domain-expert-rework.md",
+    "DOMAIN_ARCHITECT_REVIEWER": "references/prompts/roles/domain-architect-reviewer.md",
+    "DOMAIN_ARCHITECT_REVIEWER_REGRESSION": "references/prompts/roles/domain-architect-reviewer-regression.md",
+    "KNOWLEDGE_REGISTRAR": "references/prompts/roles/knowledge-registrar.md",
+    "MASTER_PRD_FINALIZER": "references/prompts/roles/master-prd-finalizer.md"
+  },
+  "prompt_modules": {
+    "pre_role_common": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md"
+    ],
+    "author": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/author.md",
+      "references/prompts/quality/goal-semantic-core.md",
+      "references/prompts/stages/master-prd/authoring.md"
+    ],
+    "reviewer": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/reviewer.md",
+      "references/prompts/stages/master-prd/review.md"
+    ],
+    "rework": [
+      "references/prompts/shared/execution-boundary.md",
+      "references/prompts/shared/authority-and-scope.md",
+      "references/prompts/shared/structured-output.md",
+      "references/prompts/roles/rework.md",
+      "references/prompts/quality/goal-semantic-core.md",
+      "references/prompts/stages/master-prd/authoring.md",
+      "references/prompts/stages/master-prd/rework.md"
+    ]
+  },
+  "semantic_core_roles": [
+    "DOMAIN_EXPERT",
+    "DOMAIN_EXPERT_REWORK",
+    "AUTHOR",
+    "AUTHOR_REWORK",
+    "REVIEWER",
+    "REVIEWER_REGRESSION"
+  ],
+  "semantic_core_modules": [
+    "references/prompts/quality/capability-semantic-core.md",
+    "references/prompts/quality/role-semantic-core.md",
+    "references/prompts/quality/business-rule-semantic-core.md",
+    "references/prompts/quality/process-semantic-core.md",
+    "references/prompts/quality/lifecycle-semantic-core.md",
+    "references/prompts/quality/command-event-semantic-core.md",
+    "references/prompts/quality/exception-recovery-semantic-core.md"
+  ],
+  "template_modules": [
+    "assets/templates/stages/master-prd/l4.md",
+    "assets/templates/stages/master-prd/overall.md"
+  ],
+  "l4_template_modules": [
+    "assets/templates/stages/master-prd/l4.md"
+  ],
+  "model_template_roles": [
+    "AUTHOR",
+    "AUTHOR_REWORK"
+  ],
+  "finalizer_template_modules": [
+    "assets/templates/stages/master-prd/overall.md"
+  ],
+  "deterministic_oracle": true,
+  "author_chunking_enabled": false,
+  "author_chunk_attribute_threshold": 8,
+  "author_chunk_frozen_model_bytes_threshold": 12288,
+  "context_budget_bytes": {
+    "structured_output_schema": 262144,
+    "semantic_context_with_schema": 4194304
+  },
+  "assembly_template": "assets/templates/stages/master-prd/assembly.md",
+  "assembly_projection": {
+    "semantic_appendix": true,
+    "additional_inherited_kinds": []
+  },
+  "quality_contract_path": "contracts/quality/stages/master-prd.json",
+  "semantic_requirement_contract_path": "contracts/quality/master-prd-semantic-requirements.json",
+  "pre_role_modules": {
+    "SOURCE_ANALYST": [
+      "references/prompts/roles/source-analyst.md",
+      "references/prompts/quality/source-analysis.md",
+      "references/prompts/quality/source-semantic-integrity.md",
+      "references/prompts/quality/structured-semantic-discovery.md",
+      "references/prompts/quality/source-semantic-taxonomy.md"
+    ],
+    "DOMAIN_EXPERT": [
+      "references/prompts/roles/domain-expert.md",
+      "references/prompts/quality/business-object-semantic-core.md",
+      "references/prompts/quality/business-object-relationship-semantic-core.md"
+    ],
+    "DOMAIN_EXPERT_REWORK": [
+      "references/prompts/roles/domain-expert-rework.md",
+      "references/prompts/quality/business-object-semantic-core.md",
+      "references/prompts/quality/business-object-relationship-semantic-core.md"
+    ],
+    "DOMAIN_ARCHITECT_REVIEWER": [
+      "references/prompts/roles/domain-architect-reviewer.md",
+      "references/prompts/quality/architecture-spine-contract.md",
+      "references/prompts/quality/domain-expert-contract-review.md"
+    ],
+    "DOMAIN_ARCHITECT_REVIEWER_REGRESSION": [
+      "references/prompts/roles/domain-architect-reviewer-regression.md",
+      "references/prompts/quality/architecture-spine-contract.md",
+      "references/prompts/quality/domain-expert-contract-review.md"
+    ],
+    "KNOWLEDGE_REGISTRAR": [
+      "references/prompts/roles/knowledge-registrar.md",
+      "references/prompts/quality/knowledge-enrichment-contract.md"
+    ],
+    "MASTER_PRD_FINALIZER": [
+      "references/prompts/roles/master-prd-finalizer.md",
+      "references/prompts/stages/master-prd/finalization.md",
+      "references/prompts/quality/content-integrity-v2.md"
+    ]
+  }
+}
